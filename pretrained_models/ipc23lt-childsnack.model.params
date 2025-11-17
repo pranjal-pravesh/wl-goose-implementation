@@ -1,0 +1,157 @@
+{
+    "colour_hash": [
+        {
+            "0": 0,
+            "10": 3,
+            "20": 2,
+            "25": 6,
+            "40": 7,
+            "50": 5,
+            "55": 8,
+            "56": 4,
+            "57": 1
+        }
+    ],
+    "colour_to_layer": [
+        [
+            8,
+            0
+        ],
+        [
+            7,
+            0
+        ],
+        [
+            6,
+            0
+        ],
+        [
+            5,
+            0
+        ],
+        [
+            4,
+            0
+        ],
+        [
+            3,
+            0
+        ],
+        [
+            2,
+            0
+        ],
+        [
+            1,
+            0
+        ],
+        [
+            0,
+            0
+        ]
+    ],
+    "domain": {
+        "constant_objects": [
+            "kitchen"
+        ],
+        "functions": [],
+        "name": "childsnack",
+        "predicates": [
+            [
+                "allergic_gluten",
+                1
+            ],
+            [
+                "at",
+                2
+            ],
+            [
+                "at_kitchen_bread",
+                1
+            ],
+            [
+                "at_kitchen_content",
+                1
+            ],
+            [
+                "at_kitchen_sandwich",
+                1
+            ],
+            [
+                "no_gluten_bread",
+                1
+            ],
+            [
+                "no_gluten_content",
+                1
+            ],
+            [
+                "no_gluten_sandwich",
+                1
+            ],
+            [
+                "not_allergic_gluten",
+                1
+            ],
+            [
+                "notexist",
+                1
+            ],
+            [
+                "ontray",
+                2
+            ],
+            [
+                "served",
+                1
+            ],
+            [
+                "waiting",
+                2
+            ]
+        ],
+        "schemata": [
+            [
+                "make_sandwich",
+                3
+            ],
+            [
+                "make_sandwich_no_gluten",
+                3
+            ],
+            [
+                "move_tray",
+                3
+            ],
+            [
+                "put_on_tray",
+                2
+            ],
+            [
+                "serve_sandwich",
+                4
+            ],
+            [
+                "serve_sandwich_no_gluten",
+                4
+            ]
+        ]
+    },
+    "feature_name": "wl",
+    "graph_representation": "ilg",
+    "iterations": 0,
+    "multiset_hash": false,
+    "package_version": "2.0.0",
+    "pruning": "i-mf",
+    "weights": [
+        0.0,
+        1.6666500662194026,
+        1.3333169414346817,
+        0.0,
+        -1.6666500662194026,
+        1.3333169414346817,
+        1.6666338828693634,
+        -1.0,
+        -1.3333007580846454
+    ]
+}

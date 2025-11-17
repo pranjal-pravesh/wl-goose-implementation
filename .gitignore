@@ -25,6 +25,24 @@ callgrind.out.*
 *.pkl
 *.csv
 
+# Exception: Include pretrained models
+!pretrained_models/
+!pretrained_models/**/*.model
+!pretrained_models/**/*.model.opts
+!pretrained_models/**/*.model.params
+
+# Exception: Include report results and plots (but not all CSVs)
+!report/
+!report/**/*.png
+!report/**/*.csv
+!report/**/*.json
+!report/**/*.md
+
+# Exception: Include setup scripts
+!setup.py
+!setup.sh
+!setup.bat
+
 ###############################################################################
 # https://github.com/github/gitignore/blob/main/Python.gitignore
 ###############################################################################
