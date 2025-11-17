@@ -1,0 +1,2677 @@
+[
+  {
+    "solved": true,
+    "wall_time": 0.07064604759216309,
+    "plan_length": 34,
+    "search_time": 0.000978,
+    "expanded_states": 110,
+    "evaluated_states": 332,
+    "generated_states": 461,
+    "initial_heuristic": 10,
+    "final_heuristic": null,
+    "heuristic_values": [
+      10,
+      [
+        0,
+        10
+      ],
+      9,
+      [
+        1,
+        8
+      ],
+      8,
+      [
+        3,
+        6
+      ],
+      6,
+      [
+        4,
+        5
+      ],
+      5,
+      [
+        5,
+        4
+      ],
+      4,
+      [
+        6,
+        3
+      ],
+      3,
+      [
+        7,
+        2
+      ],
+      2,
+      [
+        9,
+        1
+      ],
+      1,
+      [
+        11,
+        0
+      ],
+      0,
+      [
+        12,
+        -1
+      ],
+      -1,
+      [
+        13,
+        -2
+      ],
+      -2,
+      [
+        14,
+        -3
+      ],
+      -3,
+      [
+        16,
+        -4
+      ],
+      -4,
+      [
+        22,
+        -5
+      ],
+      -5
+    ],
+    "heuristic": "WLGoose",
+    "expansion_to_depth_ratio": 3.235294117647059,
+    "initial_error": 24,
+    "relative_error": 0.7058823529411765,
+    "heuristic_range": [
+      -5,
+      10
+    ],
+    "heuristic_decrease": 15,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_05.pddl",
+    "config": "eager_greedy([wlgoose(model_file=\"pretrained_models/ipc23lt-blocksworld.model.params\")])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.0704498291015625,
+    "plan_length": 36,
+    "search_time": 0.000546,
+    "expanded_states": 84,
+    "evaluated_states": 210,
+    "generated_states": 301,
+    "initial_heuristic": 14,
+    "final_heuristic": null,
+    "heuristic_values": [
+      14,
+      [
+        0,
+        14
+      ],
+      13,
+      [
+        3,
+        12
+      ],
+      12,
+      [
+        4,
+        10
+      ],
+      10,
+      [
+        6,
+        9
+      ],
+      9,
+      [
+        8,
+        8
+      ],
+      8,
+      [
+        14,
+        7
+      ],
+      7,
+      [
+        16,
+        6
+      ],
+      6,
+      [
+        20,
+        4
+      ],
+      4,
+      [
+        22,
+        3
+      ],
+      3,
+      [
+        30,
+        2
+      ],
+      2,
+      [
+        34,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_ff",
+    "expansion_to_depth_ratio": 2.3333333333333335,
+    "initial_error": 22,
+    "relative_error": 0.6111111111111112,
+    "heuristic_range": [
+      0,
+      14
+    ],
+    "heuristic_decrease": 14,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_05.pddl",
+    "config": "eager_greedy([ff()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.06948089599609375,
+    "plan_length": 34,
+    "search_time": 0.001029,
+    "expanded_states": 99,
+    "evaluated_states": 302,
+    "generated_states": 417,
+    "initial_heuristic": 63,
+    "final_heuristic": null,
+    "heuristic_values": [
+      63,
+      [
+        0,
+        63
+      ],
+      50,
+      [
+        2,
+        41
+      ],
+      41,
+      [
+        4,
+        37
+      ],
+      37,
+      [
+        4,
+        26
+      ],
+      26,
+      [
+        6,
+        21
+      ],
+      21,
+      [
+        8,
+        19
+      ],
+      19,
+      [
+        8,
+        16
+      ],
+      16,
+      [
+        10,
+        14
+      ],
+      14,
+      [
+        10,
+        13
+      ],
+      13,
+      [
+        12,
+        10
+      ],
+      10,
+      [
+        12,
+        8
+      ],
+      8,
+      [
+        14,
+        7
+      ],
+      7,
+      [
+        16,
+        6
+      ],
+      6,
+      [
+        22,
+        4
+      ],
+      4,
+      [
+        24,
+        2
+      ],
+      2,
+      [
+        32,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cea",
+    "expansion_to_depth_ratio": 2.911764705882353,
+    "initial_error": 29,
+    "relative_error": 0.8529411764705882,
+    "heuristic_range": [
+      0,
+      63
+    ],
+    "heuristic_decrease": 63,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_05.pddl",
+    "config": "eager_greedy([cea()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.06933188438415527,
+    "plan_length": 34,
+    "search_time": 0.000977,
+    "expanded_states": 198,
+    "evaluated_states": 486,
+    "generated_states": 734,
+    "initial_heuristic": 27,
+    "final_heuristic": null,
+    "heuristic_values": [
+      27,
+      [
+        0,
+        27
+      ],
+      24,
+      [
+        2,
+        21
+      ],
+      21,
+      [
+        4,
+        17
+      ],
+      17,
+      [
+        6,
+        15
+      ],
+      15,
+      [
+        8,
+        14
+      ],
+      14,
+      [
+        10,
+        12
+      ],
+      12,
+      [
+        10,
+        10
+      ],
+      10,
+      [
+        12,
+        8
+      ],
+      8,
+      [
+        14,
+        6
+      ],
+      6,
+      [
+        16,
+        5
+      ],
+      5,
+      [
+        20,
+        3
+      ],
+      3,
+      [
+        22,
+        2
+      ],
+      2,
+      [
+        32,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cg",
+    "expansion_to_depth_ratio": 5.823529411764706,
+    "initial_error": 7,
+    "relative_error": 0.20588235294117646,
+    "heuristic_range": [
+      0,
+      27
+    ],
+    "heuristic_decrease": 27,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_05.pddl",
+    "config": "eager_greedy([cg()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.07373976707458496,
+    "plan_length": 46,
+    "search_time": 0.001015,
+    "expanded_states": 83,
+    "evaluated_states": 263,
+    "generated_states": 351,
+    "initial_heuristic": 12,
+    "final_heuristic": null,
+    "heuristic_values": [
+      12,
+      [
+        0,
+        12
+      ],
+      11,
+      [
+        1,
+        9
+      ],
+      9,
+      [
+        2,
+        8
+      ],
+      8,
+      [
+        3,
+        7
+      ],
+      7,
+      [
+        5,
+        6
+      ],
+      6,
+      [
+        7,
+        5
+      ],
+      5,
+      [
+        9,
+        4
+      ],
+      4,
+      [
+        11,
+        3
+      ],
+      3,
+      [
+        12,
+        2
+      ],
+      2,
+      [
+        14,
+        1
+      ],
+      1,
+      [
+        16,
+        0
+      ],
+      0,
+      [
+        18,
+        -1
+      ],
+      -1,
+      [
+        19,
+        -2
+      ],
+      -2,
+      [
+        23,
+        -3
+      ],
+      -3,
+      [
+        24,
+        -4
+      ],
+      -4,
+      [
+        26,
+        -5
+      ],
+      -5,
+      [
+        40,
+        -6
+      ],
+      -6
+    ],
+    "heuristic": "WLGoose",
+    "expansion_to_depth_ratio": 1.8043478260869565,
+    "initial_error": 34,
+    "relative_error": 0.7391304347826086,
+    "heuristic_range": [
+      -6,
+      12
+    ],
+    "heuristic_decrease": 18,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_07.pddl",
+    "config": "eager_greedy([wlgoose(model_file=\"pretrained_models/ipc23lt-blocksworld.model.params\")])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.08106493949890137,
+    "plan_length": 78,
+    "search_time": 0.007916,
+    "expanded_states": 1148,
+    "evaluated_states": 2538,
+    "generated_states": 4367,
+    "initial_heuristic": 19,
+    "final_heuristic": null,
+    "heuristic_values": [
+      19,
+      [
+        0,
+        19
+      ],
+      18,
+      [
+        1,
+        17
+      ],
+      17,
+      [
+        2,
+        16
+      ],
+      16,
+      [
+        10,
+        15
+      ],
+      15,
+      [
+        16,
+        14
+      ],
+      14,
+      [
+        22,
+        13
+      ],
+      13,
+      [
+        24,
+        12
+      ],
+      12,
+      [
+        30,
+        10
+      ],
+      10,
+      [
+        32,
+        8
+      ],
+      8,
+      [
+        50,
+        7
+      ],
+      7,
+      [
+        58,
+        6
+      ],
+      6,
+      [
+        62,
+        4
+      ],
+      4,
+      [
+        64,
+        3
+      ],
+      3,
+      [
+        72,
+        2
+      ],
+      2,
+      [
+        76,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_ff",
+    "expansion_to_depth_ratio": 14.717948717948717,
+    "initial_error": 59,
+    "relative_error": 0.7564102564102564,
+    "heuristic_range": [
+      0,
+      19
+    ],
+    "heuristic_decrease": 19,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_07.pddl",
+    "config": "eager_greedy([ff()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.07573866844177246,
+    "plan_length": 54,
+    "search_time": 0.002629,
+    "expanded_states": 158,
+    "evaluated_states": 591,
+    "generated_states": 765,
+    "initial_heuristic": 65,
+    "final_heuristic": null,
+    "heuristic_values": [
+      65,
+      [
+        0,
+        65
+      ],
+      57,
+      [
+        2,
+        51
+      ],
+      51,
+      [
+        2,
+        45
+      ],
+      45,
+      [
+        4,
+        42
+      ],
+      42,
+      [
+        4,
+        41
+      ],
+      41,
+      [
+        4,
+        37
+      ],
+      37,
+      [
+        6,
+        34
+      ],
+      34,
+      [
+        6,
+        33
+      ],
+      33,
+      [
+        6,
+        31
+      ],
+      31,
+      [
+        8,
+        28
+      ],
+      28,
+      [
+        8,
+        27
+      ],
+      27,
+      [
+        8,
+        24
+      ],
+      24,
+      [
+        10,
+        23
+      ],
+      23,
+      [
+        10,
+        19
+      ],
+      19,
+      [
+        12,
+        18
+      ],
+      18,
+      [
+        14,
+        17
+      ],
+      17,
+      [
+        16,
+        15
+      ],
+      15,
+      [
+        16,
+        14
+      ],
+      14,
+      [
+        18,
+        13
+      ],
+      13,
+      [
+        20,
+        12
+      ],
+      12,
+      [
+        22,
+        11
+      ],
+      11,
+      [
+        24,
+        10
+      ],
+      10,
+      [
+        28,
+        8
+      ],
+      8,
+      [
+        30,
+        7
+      ],
+      7,
+      [
+        38,
+        6
+      ],
+      6,
+      [
+        42,
+        4
+      ],
+      4,
+      [
+        44,
+        2
+      ],
+      2,
+      [
+        52,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cea",
+    "expansion_to_depth_ratio": 2.925925925925926,
+    "initial_error": 11,
+    "relative_error": 0.2037037037037037,
+    "heuristic_range": [
+      0,
+      65
+    ],
+    "heuristic_decrease": 65,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_07.pddl",
+    "config": "eager_greedy([cea()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.0747060775756836,
+    "plan_length": 50,
+    "search_time": 0.001659,
+    "expanded_states": 136,
+    "evaluated_states": 442,
+    "generated_states": 597,
+    "initial_heuristic": 32,
+    "final_heuristic": null,
+    "heuristic_values": [
+      32,
+      [
+        0,
+        32
+      ],
+      29,
+      [
+        2,
+        28
+      ],
+      28,
+      [
+        4,
+        27
+      ],
+      27,
+      [
+        4,
+        26
+      ],
+      26,
+      [
+        6,
+        25
+      ],
+      25,
+      [
+        6,
+        24
+      ],
+      24,
+      [
+        8,
+        23
+      ],
+      23,
+      [
+        8,
+        22
+      ],
+      22,
+      [
+        10,
+        21
+      ],
+      21,
+      [
+        10,
+        20
+      ],
+      20,
+      [
+        12,
+        17
+      ],
+      17,
+      [
+        12,
+        16
+      ],
+      16,
+      [
+        14,
+        14
+      ],
+      14,
+      [
+        16,
+        12
+      ],
+      12,
+      [
+        18,
+        10
+      ],
+      10,
+      [
+        22,
+        8
+      ],
+      8,
+      [
+        24,
+        6
+      ],
+      6,
+      [
+        26,
+        5
+      ],
+      5,
+      [
+        38,
+        3
+      ],
+      3,
+      [
+        40,
+        2
+      ],
+      2,
+      [
+        48,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cg",
+    "expansion_to_depth_ratio": 2.72,
+    "initial_error": 18,
+    "relative_error": 0.36,
+    "heuristic_range": [
+      0,
+      32
+    ],
+    "heuristic_decrease": 32,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_07.pddl",
+    "config": "eager_greedy([cg()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.07854700088500977,
+    "plan_length": 60,
+    "search_time": 0.00329,
+    "expanded_states": 262,
+    "evaluated_states": 949,
+    "generated_states": 1266,
+    "initial_heuristic": 15,
+    "final_heuristic": null,
+    "heuristic_values": [
+      15,
+      [
+        0,
+        15
+      ],
+      14,
+      [
+        1,
+        13
+      ],
+      13,
+      [
+        3,
+        11
+      ],
+      11,
+      [
+        4,
+        10
+      ],
+      10,
+      [
+        5,
+        9
+      ],
+      9,
+      [
+        7,
+        8
+      ],
+      8,
+      [
+        9,
+        7
+      ],
+      7,
+      [
+        11,
+        4
+      ],
+      4,
+      [
+        12,
+        3
+      ],
+      3,
+      [
+        13,
+        2
+      ],
+      2,
+      [
+        14,
+        1
+      ],
+      1,
+      [
+        15,
+        0
+      ],
+      0,
+      [
+        16,
+        -1
+      ],
+      -1,
+      [
+        18,
+        -2
+      ],
+      -2,
+      [
+        20,
+        -3
+      ],
+      -3,
+      [
+        22,
+        -4
+      ],
+      -4,
+      [
+        26,
+        -5
+      ],
+      -5,
+      [
+        28,
+        -6
+      ],
+      -6,
+      [
+        30,
+        -7
+      ],
+      -7
+    ],
+    "heuristic": "WLGoose",
+    "expansion_to_depth_ratio": 4.366666666666666,
+    "initial_error": 45,
+    "relative_error": 0.75,
+    "heuristic_range": [
+      -7,
+      15
+    ],
+    "heuristic_decrease": 22,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_09.pddl",
+    "config": "eager_greedy([wlgoose(model_file=\"pretrained_models/ipc23lt-blocksworld.model.params\")])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.11424994468688965,
+    "plan_length": 106,
+    "search_time": 0.039444,
+    "expanded_states": 5040,
+    "evaluated_states": 11215,
+    "generated_states": 19163,
+    "initial_heuristic": 21,
+    "final_heuristic": null,
+    "heuristic_values": [
+      21,
+      [
+        0,
+        21
+      ],
+      20,
+      [
+        3,
+        19
+      ],
+      19,
+      [
+        4,
+        18
+      ],
+      18,
+      [
+        10,
+        17
+      ],
+      17,
+      [
+        12,
+        16
+      ],
+      16,
+      [
+        14,
+        15
+      ],
+      15,
+      [
+        20,
+        14
+      ],
+      14,
+      [
+        18,
+        13
+      ],
+      13,
+      [
+        20,
+        12
+      ],
+      12,
+      [
+        22,
+        11
+      ],
+      11,
+      [
+        26,
+        10
+      ],
+      10,
+      [
+        40,
+        9
+      ],
+      9,
+      [
+        68,
+        8
+      ],
+      8,
+      [
+        82,
+        7
+      ],
+      7,
+      [
+        86,
+        5
+      ],
+      5,
+      [
+        88,
+        3
+      ],
+      3,
+      [
+        100,
+        2
+      ],
+      2,
+      [
+        104,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_ff",
+    "expansion_to_depth_ratio": 47.54716981132076,
+    "initial_error": 85,
+    "relative_error": 0.8018867924528302,
+    "heuristic_range": [
+      0,
+      21
+    ],
+    "heuristic_decrease": 21,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_09.pddl",
+    "config": "eager_greedy([ff()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.08186793327331543,
+    "plan_length": 60,
+    "search_time": 0.004871,
+    "expanded_states": 188,
+    "evaluated_states": 774,
+    "generated_states": 981,
+    "initial_heuristic": 113,
+    "final_heuristic": null,
+    "heuristic_values": [
+      113,
+      [
+        0,
+        113
+      ],
+      95,
+      [
+        2,
+        81
+      ],
+      81,
+      [
+        4,
+        77
+      ],
+      77,
+      [
+        4,
+        65
+      ],
+      65,
+      [
+        6,
+        63
+      ],
+      63,
+      [
+        6,
+        53
+      ],
+      53,
+      [
+        8,
+        51
+      ],
+      51,
+      [
+        8,
+        43
+      ],
+      43,
+      [
+        10,
+        41
+      ],
+      41,
+      [
+        10,
+        35
+      ],
+      35,
+      [
+        12,
+        31
+      ],
+      31,
+      [
+        12,
+        27
+      ],
+      27,
+      [
+        14,
+        24
+      ],
+      24,
+      [
+        14,
+        22
+      ],
+      22,
+      [
+        16,
+        18
+      ],
+      18,
+      [
+        16,
+        17
+      ],
+      17,
+      [
+        18,
+        14
+      ],
+      14,
+      [
+        20,
+        13
+      ],
+      13,
+      [
+        22,
+        11
+      ],
+      11,
+      [
+        24,
+        10
+      ],
+      10,
+      [
+        26,
+        9
+      ],
+      9,
+      [
+        28,
+        8
+      ],
+      8,
+      [
+        36,
+        7
+      ],
+      7,
+      [
+        40,
+        5
+      ],
+      5,
+      [
+        42,
+        3
+      ],
+      3,
+      [
+        54,
+        2
+      ],
+      2,
+      [
+        58,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cea",
+    "expansion_to_depth_ratio": 3.1333333333333333,
+    "initial_error": 53,
+    "relative_error": 0.8833333333333333,
+    "heuristic_range": [
+      0,
+      113
+    ],
+    "heuristic_decrease": 113,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_09.pddl",
+    "config": "eager_greedy([cea()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.08225393295288086,
+    "plan_length": 72,
+    "search_time": 0.005578,
+    "expanded_states": 773,
+    "evaluated_states": 2213,
+    "generated_states": 3319,
+    "initial_heuristic": 37,
+    "final_heuristic": null,
+    "heuristic_values": [
+      37,
+      [
+        0,
+        37
+      ],
+      36,
+      [
+        2,
+        35
+      ],
+      35,
+      [
+        4,
+        31
+      ],
+      31,
+      [
+        4,
+        30
+      ],
+      30,
+      [
+        6,
+        28
+      ],
+      28,
+      [
+        8,
+        26
+      ],
+      26,
+      [
+        10,
+        22
+      ],
+      22,
+      [
+        12,
+        19
+      ],
+      19,
+      [
+        14,
+        16
+      ],
+      16,
+      [
+        16,
+        14
+      ],
+      14,
+      [
+        18,
+        12
+      ],
+      12,
+      [
+        20,
+        10
+      ],
+      10,
+      [
+        22,
+        9
+      ],
+      9,
+      [
+        24,
+        7
+      ],
+      7,
+      [
+        26,
+        5
+      ],
+      5,
+      [
+        28,
+        3
+      ],
+      3,
+      [
+        30,
+        2
+      ],
+      2,
+      [
+        70,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cg",
+    "expansion_to_depth_ratio": 10.73611111111111,
+    "initial_error": 35,
+    "relative_error": 0.4861111111111111,
+    "heuristic_range": [
+      0,
+      37
+    ],
+    "heuristic_decrease": 37,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_09.pddl",
+    "config": "eager_greedy([cg()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.0792388916015625,
+    "plan_length": 40,
+    "search_time": 0.001184,
+    "expanded_states": 64,
+    "evaluated_states": 261,
+    "generated_states": 330,
+    "initial_heuristic": 18,
+    "final_heuristic": null,
+    "heuristic_values": [
+      18,
+      [
+        0,
+        18
+      ],
+      17,
+      [
+        1,
+        16
+      ],
+      16,
+      [
+        3,
+        15
+      ],
+      15,
+      [
+        5,
+        13
+      ],
+      13,
+      [
+        6,
+        12
+      ],
+      12,
+      [
+        7,
+        11
+      ],
+      11,
+      [
+        9,
+        10
+      ],
+      10,
+      [
+        11,
+        8
+      ],
+      8,
+      [
+        12,
+        7
+      ],
+      7,
+      [
+        13,
+        6
+      ],
+      6,
+      [
+        14,
+        5
+      ],
+      5,
+      [
+        15,
+        4
+      ],
+      4,
+      [
+        17,
+        3
+      ],
+      3,
+      [
+        18,
+        2
+      ],
+      2,
+      [
+        19,
+        1
+      ],
+      1,
+      [
+        21,
+        0
+      ],
+      0,
+      [
+        22,
+        -1
+      ],
+      -1,
+      [
+        24,
+        -2
+      ],
+      -2,
+      [
+        26,
+        -3
+      ],
+      -3,
+      [
+        28,
+        -4
+      ],
+      -4,
+      [
+        30,
+        -5
+      ],
+      -5,
+      [
+        32,
+        -6
+      ],
+      -6,
+      [
+        34,
+        -7
+      ],
+      -7
+    ],
+    "heuristic": "WLGoose",
+    "expansion_to_depth_ratio": 1.6,
+    "initial_error": 22,
+    "relative_error": 0.55,
+    "heuristic_range": [
+      -7,
+      18
+    ],
+    "heuristic_decrease": 25,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_10.pddl",
+    "config": "eager_greedy([wlgoose(model_file=\"pretrained_models/ipc23lt-blocksworld.model.params\")])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.0826561450958252,
+    "plan_length": 76,
+    "search_time": 0.004821,
+    "expanded_states": 459,
+    "evaluated_states": 1199,
+    "generated_states": 1852,
+    "initial_heuristic": 24,
+    "final_heuristic": null,
+    "heuristic_values": [
+      24,
+      [
+        0,
+        24
+      ],
+      23,
+      [
+        5,
+        22
+      ],
+      22,
+      [
+        6,
+        21
+      ],
+      21,
+      [
+        10,
+        20
+      ],
+      20,
+      [
+        12,
+        19
+      ],
+      19,
+      [
+        14,
+        17
+      ],
+      17,
+      [
+        18,
+        16
+      ],
+      16,
+      [
+        24,
+        14
+      ],
+      14,
+      [
+        28,
+        13
+      ],
+      13,
+      [
+        32,
+        11
+      ],
+      11,
+      [
+        34,
+        9
+      ],
+      9,
+      [
+        38,
+        8
+      ],
+      8,
+      [
+        50,
+        7
+      ],
+      7,
+      [
+        56,
+        5
+      ],
+      5,
+      [
+        58,
+        3
+      ],
+      3,
+      [
+        70,
+        2
+      ],
+      2,
+      [
+        74,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_ff",
+    "expansion_to_depth_ratio": 6.0394736842105265,
+    "initial_error": 52,
+    "relative_error": 0.6842105263157895,
+    "heuristic_range": [
+      0,
+      24
+    ],
+    "heuristic_decrease": 24,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_10.pddl",
+    "config": "eager_greedy([ff()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.08331894874572754,
+    "plan_length": 40,
+    "search_time": 0.004517,
+    "expanded_states": 117,
+    "evaluated_states": 623,
+    "generated_states": 737,
+    "initial_heuristic": 156,
+    "final_heuristic": null,
+    "heuristic_values": [
+      156,
+      [
+        0,
+        156
+      ],
+      134,
+      [
+        2,
+        114
+      ],
+      114,
+      [
+        4,
+        98
+      ],
+      98,
+      [
+        6,
+        94
+      ],
+      94,
+      [
+        6,
+        79
+      ],
+      79,
+      [
+        8,
+        78
+      ],
+      78,
+      [
+        8,
+        65
+      ],
+      65,
+      [
+        10,
+        64
+      ],
+      64,
+      [
+        10,
+        54
+      ],
+      54,
+      [
+        12,
+        53
+      ],
+      53,
+      [
+        12,
+        50
+      ],
+      50,
+      [
+        12,
+        42
+      ],
+      42,
+      [
+        14,
+        41
+      ],
+      41,
+      [
+        14,
+        38
+      ],
+      38,
+      [
+        14,
+        32
+      ],
+      32,
+      [
+        16,
+        31
+      ],
+      31,
+      [
+        16,
+        30
+      ],
+      30,
+      [
+        16,
+        26
+      ],
+      26,
+      [
+        18,
+        25
+      ],
+      25,
+      [
+        18,
+        22
+      ],
+      22,
+      [
+        18,
+        20
+      ],
+      20,
+      [
+        20,
+        19
+      ],
+      19,
+      [
+        20,
+        18
+      ],
+      18,
+      [
+        20,
+        17
+      ],
+      17,
+      [
+        22,
+        15
+      ],
+      15,
+      [
+        22,
+        13
+      ],
+      13,
+      [
+        24,
+        11
+      ],
+      11,
+      [
+        26,
+        9
+      ],
+      9,
+      [
+        28,
+        7
+      ],
+      7,
+      [
+        30,
+        5
+      ],
+      5,
+      [
+        32,
+        4
+      ],
+      4,
+      [
+        34,
+        2
+      ],
+      2,
+      [
+        38,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cea",
+    "expansion_to_depth_ratio": 2.925,
+    "initial_error": 116,
+    "relative_error": 2.9,
+    "heuristic_range": [
+      0,
+      156
+    ],
+    "heuristic_decrease": 156,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_10.pddl",
+    "config": "eager_greedy([cea()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.08797311782836914,
+    "plan_length": 40,
+    "search_time": 0.003384,
+    "expanded_states": 125,
+    "evaluated_states": 638,
+    "generated_states": 762,
+    "initial_heuristic": 46,
+    "final_heuristic": null,
+    "heuristic_values": [
+      46,
+      [
+        0,
+        46
+      ],
+      44,
+      [
+        2,
+        41
+      ],
+      41,
+      [
+        4,
+        38
+      ],
+      38,
+      [
+        6,
+        37
+      ],
+      37,
+      [
+        8,
+        36
+      ],
+      36,
+      [
+        8,
+        35
+      ],
+      35,
+      [
+        10,
+        34
+      ],
+      34,
+      [
+        10,
+        33
+      ],
+      33,
+      [
+        12,
+        30
+      ],
+      30,
+      [
+        12,
+        29
+      ],
+      29,
+      [
+        14,
+        26
+      ],
+      26,
+      [
+        14,
+        25
+      ],
+      25,
+      [
+        16,
+        24
+      ],
+      24,
+      [
+        16,
+        23
+      ],
+      23,
+      [
+        18,
+        20
+      ],
+      20,
+      [
+        18,
+        19
+      ],
+      19,
+      [
+        20,
+        18
+      ],
+      18,
+      [
+        20,
+        17
+      ],
+      17,
+      [
+        22,
+        15
+      ],
+      15,
+      [
+        22,
+        13
+      ],
+      13,
+      [
+        24,
+        11
+      ],
+      11,
+      [
+        26,
+        9
+      ],
+      9,
+      [
+        28,
+        7
+      ],
+      7,
+      [
+        30,
+        5
+      ],
+      5,
+      [
+        32,
+        3
+      ],
+      3,
+      [
+        34,
+        2
+      ],
+      2,
+      [
+        38,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cg",
+    "expansion_to_depth_ratio": 3.125,
+    "initial_error": 6,
+    "relative_error": 0.15,
+    "heuristic_range": [
+      0,
+      46
+    ],
+    "heuristic_decrease": 46,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_10.pddl",
+    "config": "eager_greedy([cg()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.09448599815368652,
+    "plan_length": 68,
+    "search_time": 0.00709,
+    "expanded_states": 375,
+    "evaluated_states": 1533,
+    "generated_states": 2123,
+    "initial_heuristic": 18,
+    "final_heuristic": null,
+    "heuristic_values": [
+      18,
+      [
+        0,
+        18
+      ],
+      17,
+      [
+        1,
+        16
+      ],
+      16,
+      [
+        3,
+        15
+      ],
+      15,
+      [
+        4,
+        14
+      ],
+      14,
+      [
+        5,
+        13
+      ],
+      13,
+      [
+        7,
+        11
+      ],
+      11,
+      [
+        8,
+        10
+      ],
+      10,
+      [
+        9,
+        9
+      ],
+      9,
+      [
+        11,
+        8
+      ],
+      8,
+      [
+        13,
+        6
+      ],
+      6,
+      [
+        14,
+        5
+      ],
+      5,
+      [
+        15,
+        4
+      ],
+      4,
+      [
+        18,
+        3
+      ],
+      3,
+      [
+        20,
+        2
+      ],
+      2,
+      [
+        26,
+        1
+      ],
+      1,
+      [
+        33,
+        0
+      ],
+      0,
+      [
+        34,
+        -1
+      ],
+      -1,
+      [
+        35,
+        -2
+      ],
+      -2,
+      [
+        36,
+        -3
+      ],
+      -3,
+      [
+        38,
+        -4
+      ],
+      -4,
+      [
+        40,
+        -5
+      ],
+      -5,
+      [
+        42,
+        -6
+      ],
+      -6,
+      [
+        44,
+        -7
+      ],
+      -7,
+      [
+        54,
+        -8
+      ],
+      -8
+    ],
+    "heuristic": "WLGoose",
+    "expansion_to_depth_ratio": 5.514705882352941,
+    "initial_error": 50,
+    "relative_error": 0.7352941176470589,
+    "heuristic_range": [
+      -8,
+      18
+    ],
+    "heuristic_decrease": 26,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_12.pddl",
+    "config": "eager_greedy([wlgoose(model_file=\"pretrained_models/ipc23lt-blocksworld.model.params\")])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.231734037399292,
+    "plan_length": 82,
+    "search_time": 0.144436,
+    "expanded_states": 11027,
+    "evaluated_states": 27132,
+    "generated_states": 49101,
+    "initial_heuristic": 27,
+    "final_heuristic": null,
+    "heuristic_values": [
+      27,
+      [
+        0,
+        27
+      ],
+      26,
+      [
+        3,
+        25
+      ],
+      25,
+      [
+        4,
+        24
+      ],
+      24,
+      [
+        10,
+        23
+      ],
+      23,
+      [
+        13,
+        22
+      ],
+      22,
+      [
+        14,
+        21
+      ],
+      21,
+      [
+        18,
+        20
+      ],
+      20,
+      [
+        26,
+        19
+      ],
+      19,
+      [
+        32,
+        17
+      ],
+      17,
+      [
+        34,
+        16
+      ],
+      16,
+      [
+        44,
+        15
+      ],
+      15,
+      [
+        46,
+        14
+      ],
+      14,
+      [
+        48,
+        12
+      ],
+      12,
+      [
+        50,
+        11
+      ],
+      11,
+      [
+        52,
+        10
+      ],
+      10,
+      [
+        56,
+        8
+      ],
+      8,
+      [
+        58,
+        7
+      ],
+      7,
+      [
+        62,
+        5
+      ],
+      5,
+      [
+        64,
+        3
+      ],
+      3,
+      [
+        76,
+        2
+      ],
+      2,
+      [
+        80,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_ff",
+    "expansion_to_depth_ratio": 134.47560975609755,
+    "initial_error": 55,
+    "relative_error": 0.6707317073170732,
+    "heuristic_range": [
+      0,
+      27
+    ],
+    "heuristic_decrease": 27,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_12.pddl",
+    "config": "eager_greedy([ff()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.09982800483703613,
+    "plan_length": 90,
+    "search_time": 0.01463,
+    "expanded_states": 387,
+    "evaluated_states": 1698,
+    "generated_states": 2143,
+    "initial_heuristic": 105,
+    "final_heuristic": null,
+    "heuristic_values": [
+      105,
+      [
+        0,
+        105
+      ],
+      93,
+      [
+        2,
+        82
+      ],
+      82,
+      [
+        4,
+        74
+      ],
+      74,
+      [
+        6,
+        72
+      ],
+      72,
+      [
+        6,
+        66
+      ],
+      66,
+      [
+        8,
+        64
+      ],
+      64,
+      [
+        8,
+        58
+      ],
+      58,
+      [
+        10,
+        54
+      ],
+      54,
+      [
+        10,
+        50
+      ],
+      50,
+      [
+        12,
+        49
+      ],
+      49,
+      [
+        12,
+        46
+      ],
+      46,
+      [
+        12,
+        43
+      ],
+      43,
+      [
+        14,
+        42
+      ],
+      42,
+      [
+        14,
+        41
+      ],
+      41,
+      [
+        14,
+        37
+      ],
+      37,
+      [
+        16,
+        33
+      ],
+      33,
+      [
+        16,
+        28
+      ],
+      28,
+      [
+        18,
+        26
+      ],
+      26,
+      [
+        20,
+        25
+      ],
+      25,
+      [
+        20,
+        24
+      ],
+      24,
+      [
+        20,
+        23
+      ],
+      23,
+      [
+        22,
+        21
+      ],
+      21,
+      [
+        22,
+        20
+      ],
+      20,
+      [
+        24,
+        18
+      ],
+      18,
+      [
+        24,
+        16
+      ],
+      16,
+      [
+        26,
+        15
+      ],
+      15,
+      [
+        28,
+        14
+      ],
+      14,
+      [
+        30,
+        13
+      ],
+      13,
+      [
+        36,
+        12
+      ],
+      12,
+      [
+        42,
+        10
+      ],
+      10,
+      [
+        50,
+        8
+      ],
+      8,
+      [
+        52,
+        7
+      ],
+      7,
+      [
+        74,
+        6
+      ],
+      6,
+      [
+        78,
+        4
+      ],
+      4,
+      [
+        80,
+        2
+      ],
+      2,
+      [
+        88,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cea",
+    "expansion_to_depth_ratio": 4.3,
+    "initial_error": 15,
+    "relative_error": 0.16666666666666666,
+    "heuristic_range": [
+      0,
+      105
+    ],
+    "heuristic_decrease": 105,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_12.pddl",
+    "config": "eager_greedy([cea()])"
+  },
+  {
+    "solved": true,
+    "wall_time": 0.11194705963134766,
+    "plan_length": 72,
+    "search_time": 0.024109,
+    "expanded_states": 1516,
+    "evaluated_states": 4826,
+    "generated_states": 7585,
+    "initial_heuristic": 48,
+    "final_heuristic": null,
+    "heuristic_values": [
+      48,
+      [
+        0,
+        48
+      ],
+      46,
+      [
+        2,
+        43
+      ],
+      43,
+      [
+        4,
+        42
+      ],
+      42,
+      [
+        6,
+        41
+      ],
+      41,
+      [
+        6,
+        40
+      ],
+      40,
+      [
+        8,
+        39
+      ],
+      39,
+      [
+        8,
+        36
+      ],
+      36,
+      [
+        8,
+        35
+      ],
+      35,
+      [
+        10,
+        34
+      ],
+      34,
+      [
+        12,
+        33
+      ],
+      33,
+      [
+        12,
+        32
+      ],
+      32,
+      [
+        14,
+        31
+      ],
+      31,
+      [
+        14,
+        28
+      ],
+      28,
+      [
+        16,
+        26
+      ],
+      26,
+      [
+        18,
+        25
+      ],
+      25,
+      [
+        20,
+        24
+      ],
+      24,
+      [
+        24,
+        22
+      ],
+      22,
+      [
+        26,
+        21
+      ],
+      21,
+      [
+        32,
+        18
+      ],
+      18,
+      [
+        34,
+        17
+      ],
+      17,
+      [
+        36,
+        14
+      ],
+      14,
+      [
+        36,
+        12
+      ],
+      12,
+      [
+        38,
+        10
+      ],
+      10,
+      [
+        40,
+        8
+      ],
+      8,
+      [
+        42,
+        6
+      ],
+      6,
+      [
+        44,
+        5
+      ],
+      5,
+      [
+        52,
+        3
+      ],
+      3,
+      [
+        54,
+        2
+      ],
+      2,
+      [
+        70,
+        0
+      ],
+      0
+    ],
+    "heuristic": "h_cg",
+    "expansion_to_depth_ratio": 21.055555555555557,
+    "initial_error": 24,
+    "relative_error": 0.3333333333333333,
+    "heuristic_range": [
+      0,
+      48
+    ],
+    "heuristic_decrease": 48,
+    "monotonic_decrease": true,
+    "domain": "blocksworld",
+    "problem": "p0_12.pddl",
+    "config": "eager_greedy([cg()])"
+  }
+]

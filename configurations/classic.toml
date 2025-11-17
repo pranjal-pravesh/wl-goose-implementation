@@ -1,0 +1,12 @@
+mode = "wlf"
+
+graph_representation = "ilg"
+iterations = 2
+
+features = "wl"
+optimisation = "rank-svm"
+feature_pruning = "i-mf"
+hash = "set"
+
+data_pruning = "equivalent-weighted"
+state_representation = "downward"

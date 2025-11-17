@@ -1,0 +1,15 @@
+dlplan==0.3.29
+matplotlib==3.5.0
+matplotlib-inline==0.1.7
+numpy==1.26.4
+PuLP==2.8.0
+pybind11==2.12.0
+pybind11-global==2.12.0
+pymimir>=0.13.55  # pymdzcf==0.1.0 is not available on PyPI; pymimir provides the pymimir module
+pytest==8.2.1
+scikit-learn==1.5.0
+setuptools>=78.1.1
+tabulate==0.9.0
+termcolor==2.4.0
+toml==0.10.2
+tqdm==4.66.4

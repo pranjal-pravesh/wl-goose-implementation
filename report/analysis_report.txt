@@ -1,0 +1,62 @@
+GOOSE vs Classical Heuristics - Benchmark Analysis Report
+============================================================
+
+BASIC STATISTICS
+--------------------
+Total benchmark runs: 42
+Unique problems: 6
+Heuristics tested: h_add, h_cea, h_cg, h_ff, h_goalcount, h_max, wlgoose
+
+SUCCESS RATES
+---------------
+h_add       : 6.0/6.0 (100.0%)
+h_cea       : 6.0/6.0 (100.0%)
+h_cg        : 6.0/6.0 (100.0%)
+h_ff        : 6.0/6.0 (100.0%)
+h_goalcount : 6.0/6.0 (100.0%)
+h_max       : 0.0/6.0 (  0.0%)
+wlgoose     : 6.0/6.0 (100.0%)
+
+PERFORMANCE COMPARISON (Solved instances only)
+---------------------------------------------
+            search_time      plan_length  ... expanded_states evaluated_states           
+                   mean  std        mean  ...             std             mean        std
+heuristic                                 ...                                            
+h_add            0.0001  0.0         7.0  ...        296.7127     4.353132e+08   296.7127
+h_cea            0.0001  0.0         7.0  ...        206.2490     4.353137e+08   206.2490
+h_cg             0.0001  0.0         7.0  ...       2054.9299     4.353148e+08  2054.9299
+h_ff             0.0001  0.0         7.0  ...        192.4661     4.353133e+08   192.4661
+h_goalcount      0.0000  0.0         7.0  ...        394.6198     4.353137e+08   394.6198
+wlgoose          0.0001  0.0         7.0  ...        358.1642     4.353135e+08   358.1642
+
+[6 rows x 8 columns]
+
+DOMAIN-SPECIFIC ANALYSIS
+-------------------------
+
+BLOCKSWORLD:
+  h_add       : 100.0% success rate
+  h_cea       : 100.0% success rate
+  h_cg        : 100.0% success rate
+  h_ff        : 100.0% success rate
+  h_goalcount : 100.0% success rate
+  h_max       :   0.0% success rate
+  wlgoose     : 100.0% success rate
+
+FERRY:
+  h_add       : 100.0% success rate
+  h_cea       : 100.0% success rate
+  h_cg        : 100.0% success rate
+  h_ff        : 100.0% success rate
+  h_goalcount : 100.0% success rate
+  h_max       :   0.0% success rate
+  wlgoose     : 100.0% success rate
+
+MICONIC:
+  h_add       : 100.0% success rate
+  h_cea       : 100.0% success rate
+  h_cg        : 100.0% success rate
+  h_ff        : 100.0% success rate
+  h_goalcount : 100.0% success rate
+  h_max       :   0.0% success rate
+  wlgoose     : 100.0% success rate
