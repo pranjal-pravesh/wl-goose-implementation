@@ -208,3 +208,49 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+###############################################################################
+# Build artifacts and compiled files
+###############################################################################
+# C++ build directories
+**/builds/
+**/build/
+**/cmake_build/
+**/CMakeFiles/
+*.exe
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.pdb
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+!*.cmake.in
+
+# Planner build artifacts
+ext/planners/*/builds/
+ext/planners/*/build/
+ext/planners/*/bin/
+ext/planners/*/lib/
+
+# wlplan build artifacts
+ext/wlplan/cmake_build/
+ext/wlplan/build/
+ext/wlplan/_wlplan/*.so
+ext/wlplan/_wlplan/*.pyd
+ext/wlplan/_wlplan/*.dll
+
+# succgen build artifacts
+ext/succgen/build/
+ext/succgen/*.so
+ext/succgen/*.pyd
+ext/succgen/*.dll
