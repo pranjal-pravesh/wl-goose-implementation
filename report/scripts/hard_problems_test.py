@@ -17,7 +17,7 @@ def run_single_test(domain_path, problem_path, search_config, timeout=300):
     goose_root = Path(__file__).parent.parent.parent
     
     cmd = [
-        "python3", 
+        sys.executable, 
         str(goose_root / "ext/planners/scorpion/fast-downward.py"),
         "--plan-file", "sas_plan",
         "--search-time-limit", str(timeout),
@@ -28,7 +28,15 @@ def run_single_test(domain_path, problem_path, search_config, timeout=300):
     ]
     
     env = os.environ.copy()
-    env["PYTHONPATH"] = f"{goose_root}/ext/wlplan:{env.get('PYTHONPATH', '')}"
+    # Add paths needed for fast-downward to find modules
+    python_paths = [
+        str(goose_root / "ext" / "wlplan"),
+        str(goose_root / "ext" / "planners" / "scorpion" / "src")
+    ]
+    existing_path = env.get('PYTHONPATH', '')
+    if existing_path:
+        python_paths.append(existing_path)
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
     
     start_time = time.time()
     try:
@@ -131,7 +139,7 @@ def main():
         ("miconic", "p1_10.pddl", "ipc23lt-miconic.model"),
     ]
     
-    print("🎯 MEDIUM Problems Test: WLGoose vs Classical Heuristics")
+    print("MEDIUM Problems Test: WLGoose vs Classical Heuristics")
     print("=" * 60)
     print("Testing on medium-sized problems where learned heuristics should show advantages...")
     
@@ -139,17 +147,17 @@ def main():
     timeout = 300  # 5 minutes per problem
     
     for domain, problem, model in medium_test_cases:
-        print(f"\n🎯 Testing {domain}/{problem}:")
+        print(f"\nTesting {domain}/{problem}:")
         
         domain_path = goose_root / f"benchmarks/ipc23lt/{domain}/domain.pddl"
         problem_path = goose_root / f"benchmarks/ipc23lt/{domain}/testing/{problem}"
         
         if not domain_path.exists() or not problem_path.exists():
-            print(f"  ❌ Skipping: files not found")
+            print(f"  [SKIP] Skipping: files not found")
             continue
         
         # Test WLGoose
-        print(f"  🧠 Running WLGoose...")
+        print(f"  [WLGoose] Running WLGoose...")
         wlgoose_config = f'eager_greedy([wlgoose(model_file="pretrained_models/{model}.params")])'
         wlgoose_result = run_single_test(domain_path, problem_path, wlgoose_config, timeout)
         
@@ -168,14 +176,14 @@ def main():
         
         def format_result(name, result):
             if result['solved']:
-                return (f"  {name:10}: ✅ SOLVED "
+                return (f"  {name:10}: [OK] SOLVED "
                        f"({result.get('plan_length', 'N/A')} steps, "
                        f"{result.get('search_time', 0):.4f}s search, "
                        f"{result.get('wall_time', 0):.3f}s total, "
                        f"{result.get('expanded_states', 'N/A')} expanded)")
             else:
                 timeout_msg = " [TIMEOUT]" if result.get('stderr') == 'TIMEOUT' else ""
-                return (f"  {name:10}: ❌ FAILED "
+                return (f"  {name:10}: [FAIL] FAILED "
                        f"({result.get('wall_time', 0):.3f}s total{timeout_msg})")
         
         print(format_result("WLGoose", wlgoose_result))
@@ -192,7 +200,7 @@ def main():
             if (wlgoose_result.get('expanded_states', float('inf')) < 
                 ff_result.get('expanded_states', float('inf'))):
                 efficiency = ff_result['expanded_states'] / wlgoose_result['expanded_states']
-                print(f"  🎯 WLGoose EFFICIENCY: {efficiency:.2f}x fewer expansions than h_ff!")
+                print(f"  [EFFICIENT] WLGoose EFFICIENCY: {efficiency:.2f}x fewer expansions than h_ff!")
         
         elif wlgoose_result['solved'] and not ff_result['solved']:
             print(f"  🏆 WLGoose SOLVED while h_ff FAILED!")

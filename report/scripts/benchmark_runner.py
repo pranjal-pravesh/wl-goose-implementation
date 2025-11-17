@@ -51,7 +51,7 @@ class BenchmarkRunner:
         """Run a single planning instance and collect metrics."""
         
         cmd = [
-            "python3", 
+            sys.executable, 
             str(self.goose_root / "ext/planners/scorpion/fast-downward.py"),
             "--plan-file", "sas_plan",
             "--search-time-limit", str(timeout),
@@ -62,7 +62,15 @@ class BenchmarkRunner:
         ]
         
         env = os.environ.copy()
-        env["PYTHONPATH"] = f"{self.goose_root}/ext/wlplan:{env.get('PYTHONPATH', '')}"
+        # Add paths needed for fast-downward to find modules
+        python_paths = [
+            str(self.goose_root / "ext" / "wlplan"),
+            str(self.goose_root / "ext" / "planners" / "scorpion" / "src")
+        ]
+        existing_path = env.get('PYTHONPATH', '')
+        if existing_path:
+            python_paths.append(existing_path)
+        env["PYTHONPATH"] = os.pathsep.join(python_paths)
         
         start_time = time.time()
         try:
@@ -77,11 +85,35 @@ class BenchmarkRunner:
             
             wall_time = time.time() - start_time
             
+            # Check for build errors
+            if result.returncode == 36:  # DRIVER_INPUT_ERROR
+                error_msg = result.stderr if result.stderr else result.stdout
+                if "Could not find build" in error_msg or "Please run" in error_msg:
+                    print(f"      ERROR: Planner not built. Please run: cd ext/planners/scorpion && python build.py")
+                    return {
+                        "solved": False,
+                        "plan_length": None,
+                        "search_time": None,
+                        "expanded_states": None,
+                        "evaluated_states": None,
+                        "generated_states": None,
+                        "peak_memory": None,
+                        "wall_time": wall_time,
+                        "exit_code": result.returncode,
+                        "timeout": False,
+                        "error": "Planner not built"
+                    }
+            
             # Parse output for metrics
             metrics = self._parse_output(result.stdout, result.stderr)
             metrics["wall_time"] = wall_time
             metrics["exit_code"] = result.returncode
             metrics["timeout"] = False
+            
+            # Store error output if planner failed
+            if result.returncode != 0 and not metrics.get("solved"):
+                error_lines = (result.stderr + "\n" + result.stdout).split('\n')[:5]
+                metrics["error_preview"] = "\n".join([line for line in error_lines if line.strip()])
             
             return metrics
             
@@ -160,6 +192,21 @@ class BenchmarkRunner:
     def run_comparison_suite(self, max_problems: int = 5) -> None:
         """Run comprehensive comparison between WLGoose and baseline heuristics."""
         
+        # Check if planner is built
+        build_path = self.goose_root / "ext/planners/scorpion/builds/release/bin"
+        if not build_path.exists():
+            print("\n" + "="*60)
+            print("ERROR: Planner not built!")
+            print("="*60)
+            print("The Fast Downward planner needs to be built before running benchmarks.")
+            print("\nTo build the planner, run:")
+            print("  cd ext/planners/scorpion")
+            print("  python build.py")
+            print("\nNote: Building requires CMake and a C++ compiler.")
+            print("On Windows, you may need Visual Studio with C++ support.")
+            print("="*60)
+            return
+        
         results = []
         
         for domain_name, model_file in self.test_domains.items():
@@ -223,8 +270,15 @@ class BenchmarkRunner:
         # Also save as CSV for easy analysis
         csv_file = self.results_dir / f"comparison_results_{timestamp}.csv"
         if results:
-            with open(csv_file, 'w', newline='') as f:
-                writer = csv.DictWriter(f, fieldnames=results[0].keys())
+            # Collect all possible fieldnames from all results
+            all_fieldnames = set()
+            for result in results:
+                all_fieldnames.update(result.keys())
+            # Sort fieldnames for consistent output
+            fieldnames = sorted(all_fieldnames)
+            
+            with open(csv_file, 'w', newline='', encoding='utf-8') as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames)
                 writer.writeheader()
                 writer.writerows(results)
                 
@@ -257,8 +311,9 @@ class BenchmarkRunner:
                 continue
                 
             wlgoose = heuristics["wlgoose"]
+            solved_mark = "OK" if wlgoose['solved'] else "FAIL"
             print(f"\n{domain}/{problem}:")
-            print(f"  WLGoose: {'✓' if wlgoose['solved'] else '✗'} "
+            print(f"  WLGoose: {solved_mark} "
                   f"({wlgoose.get('plan_length', 'N/A')} steps, "
                   f"{wlgoose.get('search_time', 'N/A')}s, "
                   f"{wlgoose.get('expanded_states', 'N/A')} expanded)")
@@ -269,7 +324,8 @@ class BenchmarkRunner:
                     
                 total_comparisons += 1
                 
-                print(f"  {heur_name:10}: {'✓' if result['solved'] else '✗'} "
+                solved_mark = "OK" if result['solved'] else "FAIL"
+                print(f"  {heur_name:10}: {solved_mark} "
                       f"({result.get('plan_length', 'N/A')} steps, "
                       f"{result.get('search_time', 'N/A')}s, "
                       f"{result.get('expanded_states', 'N/A')} expanded)")

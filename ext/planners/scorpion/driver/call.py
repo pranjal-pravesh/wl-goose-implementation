@@ -69,7 +69,12 @@ def check_call(nick, cmd, stdin=None, time_limit=None, memory_limit=None):
     cmd = _replace_paths_with_strings(cmd)
     print_call_settings(nick, cmd, stdin, time_limit, memory_limit)
 
-    kwargs = {"preexec_fn": _get_preexec_function(time_limit, memory_limit)}
+    kwargs = {}
+    # preexec_fn is not supported on Windows
+    if os.name != "nt":
+        preexec_fn = _get_preexec_function(time_limit, memory_limit)
+        if preexec_fn is not None:
+            kwargs["preexec_fn"] = preexec_fn
 
     sys.stdout.flush()
     if stdin:
@@ -89,7 +94,10 @@ def get_error_output_and_returncode(nick, cmd, time_limit=None,
     env = _get_env(prepend_to_python_path)
 
     sys.stdout.flush()
-    p = subprocess.Popen(cmd, preexec_fn=preexec_fn, stderr=subprocess.PIPE,
-                         env=env)
+    # preexec_fn is not supported on Windows
+    popen_kwargs = {"stderr": subprocess.PIPE, "env": env}
+    if os.name != "nt" and preexec_fn is not None:
+        popen_kwargs["preexec_fn"] = preexec_fn
+    p = subprocess.Popen(cmd, **popen_kwargs)
     (stdout, stderr) = p.communicate()
     return stderr, p.returncode

@@ -1,0 +1,166 @@
+config,domain,error_preview,evaluated_states,exit_code,expanded_states,generated_states,heuristic,peak_memory,plan_length,problem,search_time,solved,timeout,wall_time
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])",blocksworld,,31,0,11,39,wlgoose,,10,p0_01,0.00035,True,False,0.19203495979309082
+eager_greedy([ff()]),blocksworld,,31,0,11,39,h_ff,,10,p0_01,0.000345,True,False,0.20592141151428223
+eager_greedy([max()]),blocksworld,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_01,,False,False,0.1890120506286621
+eager_greedy([add()]),blocksworld,,31,0,11,39,h_add,,10,p0_01,0.000194,True,False,0.2024984359741211
+eager_greedy([cea()]),blocksworld,,31,0,11,39,h_cea,,10,p0_01,0.000239,True,False,0.18396925926208496
+eager_greedy([cg()]),blocksworld,,32,0,12,41,h_cg,,10,p0_01,0.000222,True,False,0.18255400657653809
+eager_greedy([goalcount()]),blocksworld,,51,0,17,65,h_goalcount,,10,p0_01,0.000164,True,False,0.2010817527770996
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])",blocksworld,,16,0,9,22,wlgoose,,8,p0_02,0.000172,True,False,0.21679043769836426
+eager_greedy([ff()]),blocksworld,,19,0,11,27,h_ff,,8,p0_02,0.000138,True,False,0.1967637538909912
+eager_greedy([max()]),blocksworld,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_02,,False,False,0.1792001724243164
+eager_greedy([add()]),blocksworld,,16,0,9,22,h_add,,8,p0_02,0.000142,True,False,0.18259787559509277
+eager_greedy([cea()]),blocksworld,,16,0,9,22,h_cea,,8,p0_02,0.000196,True,False,0.19420480728149414
+eager_greedy([cg()]),blocksworld,,16,0,9,22,h_cg,,8,p0_02,0.000175,True,False,0.1916797161102295
+eager_greedy([goalcount()]),blocksworld,,21,0,12,30,h_goalcount,,8,p0_02,0.0001,True,False,0.17488336563110352
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])",blocksworld,,95,0,40,133,wlgoose,,26,p0_03,0.001154,True,False,0.2273695468902588
+eager_greedy([ff()]),blocksworld,,247,0,137,404,h_ff,,44,p0_03,0.000837,True,False,0.20974183082580566
+eager_greedy([max()]),blocksworld,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_03,,False,False,0.19257283210754395
+eager_greedy([add()]),blocksworld,,158,0,68,228,h_add,,26,p0_03,0.000552,True,False,0.19462013244628906
+eager_greedy([cea()]),blocksworld,,158,0,68,228,h_cea,,26,p0_03,0.000821,True,False,0.1906898021697998
+eager_greedy([cg()]),blocksworld,,165,0,83,253,h_cg,,26,p0_03,0.000571,True,False,0.21497607231140137
+eager_greedy([goalcount()]),blocksworld,,106,0,55,161,h_goalcount,,28,p0_03,0.000174,True,False,0.1964106559753418
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])",blocksworld,,133,0,59,193,wlgoose,,38,p0_04,0.000695,True,False,0.1857595443725586
+eager_greedy([ff()]),blocksworld,,239,0,126,383,h_ff,,38,p0_04,0.000874,True,False,0.19310545921325684
+eager_greedy([max()]),blocksworld,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_04,,False,False,0.19855141639709473
+eager_greedy([add()]),blocksworld,,157,0,67,225,h_add,,38,p0_04,0.000685,True,False,0.2128608226776123
+eager_greedy([cea()]),blocksworld,,157,0,67,225,h_cea,,38,p0_04,0.000959,True,False,0.20263957977294922
+eager_greedy([cg()]),blocksworld,,195,0,92,294,h_cg,,38,p0_04,0.000729,True,False,0.21068072319030762
+eager_greedy([goalcount()]),blocksworld,,265,0,133,416,h_goalcount,,38,p0_04,0.000251,True,False,0.1980433464050293
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])",blocksworld,,332,0,110,461,wlgoose,,34,p0_05,0.001705,True,False,0.2082655429840088
+eager_greedy([ff()]),blocksworld,,210,0,84,301,h_ff,,36,p0_05,0.000882,True,False,0.19739913940429688
+eager_greedy([max()]),blocksworld,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_05,,False,False,0.21000385284423828
+eager_greedy([add()]),blocksworld,,302,0,99,417,h_add,,34,p0_05,0.001321,True,False,0.19905948638916016
+eager_greedy([cea()]),blocksworld,,302,0,99,417,h_cea,,34,p0_05,0.001808,True,False,0.19756078720092773
+eager_greedy([cg()]),blocksworld,,486,0,198,734,h_cg,,34,p0_05,0.001471,True,False,0.2184276580810547
+eager_greedy([goalcount()]),blocksworld,,181,0,68,249,h_goalcount,,30,p0_05,0.000232,True,False,0.19346928596496582
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])",ferry,,24,0,15,66,wlgoose,,8,p0_01,0.000153,True,False,0.18620634078979492
+eager_greedy([ff()]),ferry,,22,0,11,48,h_ff,,8,p0_01,0.000145,True,False,0.185516357421875
+eager_greedy([max()]),ferry,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_01,,False,False,0.18243718147277832
+eager_greedy([add()]),ferry,,22,0,11,48,h_add,,8,p0_01,0.000141,True,False,0.18164801597595215
+eager_greedy([cea()]),ferry,,22,0,10,44,h_cea,,8,p0_01,0.000161,True,False,0.16912174224853516
+eager_greedy([cg()]),ferry,,22,0,10,44,h_cg,,8,p0_01,0.000149,True,False,0.17269110679626465
+eager_greedy([goalcount()]),ferry,,29,0,19,84,h_goalcount,,8,p0_01,9.5e-05,True,False,0.213026762008667
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])",ferry,,21,0,13,55,wlgoose,,8,p0_02,0.000141,True,False,0.17935776710510254
+eager_greedy([ff()]),ferry,,22,0,11,48,h_ff,,8,p0_02,0.000134,True,False,0.18168115615844727
+eager_greedy([max()]),ferry,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_02,,False,False,0.18140506744384766
+eager_greedy([add()]),ferry,,22,0,11,48,h_add,,8,p0_02,0.000139,True,False,0.28394031524658203
+eager_greedy([cea()]),ferry,,22,0,10,44,h_cea,,8,p0_02,0.000166,True,False,0.17316842079162598
+eager_greedy([cg()]),ferry,,22,0,10,44,h_cg,,8,p0_02,0.000138,True,False,0.16505169868469238
+eager_greedy([goalcount()]),ferry,,26,0,16,69,h_goalcount,,8,p0_02,7.9e-05,True,False,0.1806943416595459
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])",ferry,,41,0,21,98,wlgoose,,12,p0_03,0.000228,True,False,0.1910698413848877
+eager_greedy([ff()]),ferry,,34,0,20,90,h_ff,,12,p0_03,0.000197,True,False,0.1992650032043457
+eager_greedy([max()]),ferry,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_03,,False,False,0.18254566192626953
+eager_greedy([add()]),ferry,,55,0,28,131,h_add,,12,p0_03,0.000226,True,False,0.22895240783691406
+eager_greedy([cea()]),ferry,,44,0,18,86,h_cea,,12,p0_03,0.000229,True,False,0.18537616729736328
+eager_greedy([cg()]),ferry,,44,0,18,86,h_cg,,12,p0_03,0.000192,True,False,0.17929911613464355
+eager_greedy([goalcount()]),ferry,,52,0,30,139,h_goalcount,,12,p0_03,0.000117,True,False,0.1882622241973877
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])",ferry,,50,0,23,130,wlgoose,,11,p0_04,0.000244,True,False,0.17948579788208008
+eager_greedy([ff()]),ferry,,41,0,18,100,h_ff,,11,p0_04,0.000203,True,False,0.1991870403289795
+eager_greedy([max()]),ferry,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_04,,False,False,0.21206212043762207
+eager_greedy([add()]),ferry,,45,0,18,100,h_add,,12,p0_04,0.000236,True,False,0.19088315963745117
+eager_greedy([cea()]),ferry,,45,0,15,85,h_cea,,11,p0_04,0.000237,True,False,0.17952394485473633
+eager_greedy([cg()]),ferry,,45,0,15,85,h_cg,,11,p0_04,0.000194,True,False,0.18819022178649902
+eager_greedy([goalcount()]),ferry,,62,0,34,189,h_goalcount,,11,p0_04,0.000116,True,False,0.1820380687713623
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])",ferry,,63,0,33,189,wlgoose,,15,p0_05,0.000351,True,False,0.18495512008666992
+eager_greedy([ff()]),ferry,,56,0,26,147,h_ff,,15,p0_05,0.000315,True,False,0.18226313591003418
+eager_greedy([max()]),ferry,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_05,,False,False,0.18080449104309082
+eager_greedy([add()]),ferry,,58,0,29,164,h_add,,15,p0_05,0.000244,True,False,0.18129897117614746
+eager_greedy([cea()]),ferry,,98,0,43,254,h_cea,,15,p0_05,0.00042,True,False,0.19791412353515625
+eager_greedy([cg()]),ferry,,98,0,43,254,h_cg,,15,p0_05,0.000338,True,False,0.19446992874145508
+eager_greedy([goalcount()]),ferry,,101,0,52,298,h_goalcount,,15,p0_05,0.000161,True,False,0.23749279975891113
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])",miconic,,9,0,6,17,wlgoose,,4,p0_01,0.0001,True,False,0.17280983924865723
+eager_greedy([ff()]),miconic,,9,0,5,14,h_ff,,4,p0_01,0.00011,True,False,0.19745349884033203
+eager_greedy([max()]),miconic,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_01,,False,False,0.1687004566192627
+eager_greedy([add()]),miconic,,9,0,5,14,h_add,,4,p0_01,0.00014,True,False,0.19504165649414062
+eager_greedy([cea()]),miconic,,9,0,5,14,h_cea,,4,p0_01,0.000106,True,False,0.18162226676940918
+eager_greedy([cg()]),miconic,,9,0,5,14,h_cg,,4,p0_01,9.9e-05,True,False,0.18573713302612305
+eager_greedy([goalcount()]),miconic,,9,0,8,23,h_goalcount,,4,p0_01,7.3e-05,True,False,0.18923664093017578
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])",miconic,,9,0,7,20,wlgoose,,4,p0_02,0.000102,True,False,0.20113301277160645
+eager_greedy([ff()]),miconic,,9,0,6,17,h_ff,,4,p0_02,0.000108,True,False,0.20284223556518555
+eager_greedy([max()]),miconic,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_02,,False,False,0.16351723670959473
+eager_greedy([add()]),miconic,,9,0,6,17,h_add,,4,p0_02,0.000106,True,False,0.1819608211517334
+eager_greedy([cea()]),miconic,,9,0,5,14,h_cea,,4,p0_02,0.000101,True,False,0.18201613426208496
+eager_greedy([cg()]),miconic,,9,0,5,14,h_cg,,4,p0_02,0.000103,True,False,0.17169880867004395
+eager_greedy([goalcount()]),miconic,,9,0,7,20,h_goalcount,,4,p0_02,0.000113,True,False,0.17689013481140137
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])",miconic,,11,0,8,30,wlgoose,,4,p0_03,8.7e-05,True,False,0.18851017951965332
+eager_greedy([ff()]),miconic,,11,0,5,18,h_ff,,4,p0_03,0.000103,True,False,0.30581235885620117
+eager_greedy([max()]),miconic,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_03,,False,False,0.16986680030822754
+eager_greedy([add()]),miconic,,11,0,5,18,h_add,,4,p0_03,0.000106,True,False,0.19022703170776367
+eager_greedy([cea()]),miconic,,11,0,5,18,h_cea,,4,p0_03,0.000111,True,False,0.1779184341430664
+eager_greedy([cg()]),miconic,,11,0,5,18,h_cg,,4,p0_03,0.000102,True,False,0.18015193939208984
+eager_greedy([goalcount()]),miconic,,11,0,11,42,h_goalcount,,4,p0_03,6.9e-05,True,False,0.1777808666229248
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])",miconic,,21,0,15,60,wlgoose,,8,p0_04,0.00015,True,False,0.20523643493652344
+eager_greedy([ff()]),miconic,,21,0,10,40,h_ff,,8,p0_04,0.000135,True,False,0.19608211517333984
+eager_greedy([max()]),miconic,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_04,,False,False,0.2781705856323242
+eager_greedy([add()]),miconic,,21,0,10,40,h_add,,8,p0_04,0.000157,True,False,0.19762134552001953
+eager_greedy([cea()]),miconic,,21,0,9,36,h_cea,,8,p0_04,0.000148,True,False,0.17850017547607422
+eager_greedy([cg()]),miconic,,21,0,9,36,h_cg,,8,p0_04,0.000173,True,False,0.1783761978149414
+eager_greedy([goalcount()]),miconic,,26,0,19,77,h_goalcount,,8,p0_04,9.2e-05,True,False,0.17998838424682617
+"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])",miconic,,25,0,11,54,wlgoose,,7,p0_05,0.000152,True,False,0.19385337829589844
+eager_greedy([ff()]),miconic,,25,0,9,44,h_ff,,7,p0_05,0.000144,True,False,0.16540741920471191
+eager_greedy([max()]),miconic,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",,33,,,h_max,,,p0_05,,False,False,0.1838223934173584
+eager_greedy([add()]),miconic,,25,0,9,44,h_add,,7,p0_05,0.000129,True,False,0.24531817436218262
+eager_greedy([cea()]),miconic,,25,0,8,39,h_cea,,7,p0_05,0.000166,True,False,0.19923067092895508
+eager_greedy([cg()]),miconic,,25,0,8,39,h_cg,,7,p0_05,0.000133,True,False,0.19906282424926758
+eager_greedy([goalcount()]),miconic,,31,0,19,95,h_goalcount,,7,p0_05,8.8e-05,True,False,0.1666707992553711

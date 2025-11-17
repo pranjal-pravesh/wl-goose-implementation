@@ -1,0 +1,226 @@
+solved,plan_length,search_time,expanded_states,evaluated_states,generated_states,peak_memory,wall_time,exit_code,timeout,error_preview,domain,problem,heuristic,config
+False,,,,,,2944,0.20609045028686523,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",blocksworld,p0_01,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])"
+True,10,0.000193,11,31,39,,0.19942045211791992,0,False,,blocksworld,p0_01,h_ff,eager_greedy([ff()])
+False,,,,,,,0.2487170696258545,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",blocksworld,p0_01,h_max,eager_greedy([max()])
+True,10,0.000262,11,31,39,,0.2718491554260254,0,False,,blocksworld,p0_01,h_add,eager_greedy([add()])
+True,10,0.000238,11,31,39,,0.2362041473388672,0,False,,blocksworld,p0_01,h_cea,eager_greedy([cea()])
+True,10,0.000192,12,32,41,,0.21390509605407715,0,False,,blocksworld,p0_01,h_cg,eager_greedy([cg()])
+True,10,0.000132,17,51,65,,0.18289804458618164,0,False,,blocksworld,p0_01,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2940,0.19860529899597168,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",blocksworld,p0_02,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])"
+True,8,0.000134,11,19,27,,0.19925165176391602,0,False,,blocksworld,p0_02,h_ff,eager_greedy([ff()])
+False,,,,,,,0.2072432041168213,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",blocksworld,p0_02,h_max,eager_greedy([max()])
+True,8,0.000143,9,16,22,,0.1956920623779297,0,False,,blocksworld,p0_02,h_add,eager_greedy([add()])
+True,8,0.000185,9,16,22,,0.2529184818267822,0,False,,blocksworld,p0_02,h_cea,eager_greedy([cea()])
+True,8,0.000176,9,16,22,,0.19770407676696777,0,False,,blocksworld,p0_02,h_cg,eager_greedy([cg()])
+True,8,9.2e-05,12,21,30,,0.18304872512817383,0,False,,blocksworld,p0_02,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2944,0.2255878448486328,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",blocksworld,p0_03,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])"
+True,44,0.000867,137,247,404,,0.19547247886657715,0,False,,blocksworld,p0_03,h_ff,eager_greedy([ff()])
+False,,,,,,,0.19261527061462402,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",blocksworld,p0_03,h_max,eager_greedy([max()])
+True,26,0.000549,68,158,228,,0.2722311019897461,0,False,,blocksworld,p0_03,h_add,eager_greedy([add()])
+True,26,0.000767,68,158,228,,0.19183349609375,0,False,,blocksworld,p0_03,h_cea,eager_greedy([cea()])
+True,26,0.000581,83,165,253,,0.2138991355895996,0,False,,blocksworld,p0_03,h_cg,eager_greedy([cg()])
+True,28,0.000164,55,106,161,,0.2556629180908203,0,False,,blocksworld,p0_03,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2936,0.21723365783691406,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",blocksworld,p0_04,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])"
+True,38,0.001018,126,239,383,,0.2465958595275879,0,False,,blocksworld,p0_04,h_ff,eager_greedy([ff()])
+False,,,,,,,0.22144031524658203,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",blocksworld,p0_04,h_max,eager_greedy([max()])
+True,38,0.000679,67,157,225,,0.20787835121154785,0,False,,blocksworld,p0_04,h_add,eager_greedy([add()])
+True,38,0.000986,67,157,225,,0.24872875213623047,0,False,,blocksworld,p0_04,h_cea,eager_greedy([cea()])
+True,38,0.000744,92,195,294,,0.24792885780334473,0,False,,blocksworld,p0_04,h_cg,eager_greedy([cg()])
+True,38,0.000246,133,265,416,,0.22733688354492188,0,False,,blocksworld,p0_04,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2932,0.20492243766784668,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",blocksworld,p0_05,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-blocksworld.model.params"")])"
+True,36,0.000888,84,210,301,,0.2077634334564209,0,False,,blocksworld,p0_05,h_ff,eager_greedy([ff()])
+False,,,,,,,0.25043225288391113,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",blocksworld,p0_05,h_max,eager_greedy([max()])
+True,34,0.001492,99,302,417,,0.20557284355163574,0,False,,blocksworld,p0_05,h_add,eager_greedy([add()])
+True,34,0.001908,99,302,417,,0.2683722972869873,0,False,,blocksworld,p0_05,h_cea,eager_greedy([cea()])
+True,34,0.001574,198,486,734,,0.1996917724609375,0,False,,blocksworld,p0_05,h_cg,eager_greedy([cg()])
+True,30,0.000421,68,181,249,,0.21294021606445312,0,False,,blocksworld,p0_05,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2928,0.23547005653381348,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",ferry,p0_01,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])"
+True,8,0.000135,11,22,48,,0.1741185188293457,0,False,,ferry,p0_01,h_ff,eager_greedy([ff()])
+False,,,,,,,0.19604992866516113,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",ferry,p0_01,h_max,eager_greedy([max()])
+True,8,0.000143,11,22,48,,0.24032092094421387,0,False,,ferry,p0_01,h_add,eager_greedy([add()])
+True,8,0.000169,10,22,44,,0.18784332275390625,0,False,,ferry,p0_01,h_cea,eager_greedy([cea()])
+True,8,0.000136,10,22,44,,0.2007765769958496,0,False,,ferry,p0_01,h_cg,eager_greedy([cg()])
+True,8,9.6e-05,19,29,84,,0.25253796577453613,0,False,,ferry,p0_01,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2936,0.1866753101348877,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",ferry,p0_02,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])"
+True,8,0.000148,11,22,48,,0.19519352912902832,0,False,,ferry,p0_02,h_ff,eager_greedy([ff()])
+False,,,,,,,0.23640656471252441,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",ferry,p0_02,h_max,eager_greedy([max()])
+True,8,0.000153,11,22,48,,0.19799089431762695,0,False,,ferry,p0_02,h_add,eager_greedy([add()])
+True,8,0.000175,10,22,44,,0.22716426849365234,0,False,,ferry,p0_02,h_cea,eager_greedy([cea()])
+True,8,0.000135,10,22,44,,0.24721789360046387,0,False,,ferry,p0_02,h_cg,eager_greedy([cg()])
+True,8,8.5e-05,16,26,69,,0.20272231101989746,0,False,,ferry,p0_02,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2928,0.2626967430114746,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",ferry,p0_03,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])"
+True,12,0.000214,20,34,90,,0.1783924102783203,0,False,,ferry,p0_03,h_ff,eager_greedy([ff()])
+False,,,,,,,0.20490241050720215,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",ferry,p0_03,h_max,eager_greedy([max()])
+True,12,0.00022,28,55,131,,0.1729907989501953,0,False,,ferry,p0_03,h_add,eager_greedy([add()])
+True,12,0.000246,18,44,86,,0.2640509605407715,0,False,,ferry,p0_03,h_cea,eager_greedy([cea()])
+True,12,0.000194,18,44,86,,0.16758513450622559,0,False,,ferry,p0_03,h_cg,eager_greedy([cg()])
+True,12,0.000102,30,52,139,,0.1815962791442871,0,False,,ferry,p0_03,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2928,0.20144152641296387,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",ferry,p0_04,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])"
+True,11,0.000209,18,41,100,,0.18297457695007324,0,False,,ferry,p0_04,h_ff,eager_greedy([ff()])
+False,,,,,,,0.2075176239013672,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",ferry,p0_04,h_max,eager_greedy([max()])
+True,12,0.000221,18,45,100,,0.33789944648742676,0,False,,ferry,p0_04,h_add,eager_greedy([add()])
+True,11,0.000226,15,45,85,,0.20986294746398926,0,False,,ferry,p0_04,h_cea,eager_greedy([cea()])
+True,11,0.000306,15,45,85,,0.255507230758667,0,False,,ferry,p0_04,h_cg,eager_greedy([cg()])
+True,11,0.000118,34,62,189,,0.18454575538635254,0,False,,ferry,p0_04,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2928,0.2000589370727539,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",ferry,p0_05,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-ferry.model.params"")])"
+True,15,0.000263,26,56,147,,0.19078445434570312,0,False,,ferry,p0_05,h_ff,eager_greedy([ff()])
+False,,,,,,,0.19280433654785156,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",ferry,p0_05,h_max,eager_greedy([max()])
+True,15,0.000271,29,58,164,,0.17618203163146973,0,False,,ferry,p0_05,h_add,eager_greedy([add()])
+True,15,0.00042,43,98,254,,0.25209808349609375,0,False,,ferry,p0_05,h_cea,eager_greedy([cea()])
+True,15,0.000267,43,98,254,,0.18590712547302246,0,False,,ferry,p0_05,h_cg,eager_greedy([cg()])
+True,15,0.000143,52,101,298,,0.1810135841369629,0,False,,ferry,p0_05,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2936,0.21648788452148438,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",miconic,p0_01,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])"
+True,4,9.8e-05,5,9,14,,0.17268991470336914,0,False,,miconic,p0_01,h_ff,eager_greedy([ff()])
+False,,,,,,,0.17563939094543457,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",miconic,p0_01,h_max,eager_greedy([max()])
+True,4,0.000106,5,9,14,,0.2588169574737549,0,False,,miconic,p0_01,h_add,eager_greedy([add()])
+True,4,0.000107,5,9,14,,0.1750171184539795,0,False,,miconic,p0_01,h_cea,eager_greedy([cea()])
+True,4,0.000103,5,9,14,,0.19677186012268066,0,False,,miconic,p0_01,h_cg,eager_greedy([cg()])
+True,4,7e-05,8,9,23,,0.23841047286987305,0,False,,miconic,p0_01,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2940,0.183243989944458,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",miconic,p0_02,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])"
+True,4,0.000103,6,9,17,,0.1908702850341797,0,False,,miconic,p0_02,h_ff,eager_greedy([ff()])
+False,,,,,,,0.24805831909179688,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",miconic,p0_02,h_max,eager_greedy([max()])
+True,4,0.000105,6,9,17,,0.1802234649658203,0,False,,miconic,p0_02,h_add,eager_greedy([add()])
+True,4,9.8e-05,5,9,14,,0.1738440990447998,0,False,,miconic,p0_02,h_cea,eager_greedy([cea()])
+True,4,0.0001,5,9,14,,0.2796900272369385,0,False,,miconic,p0_02,h_cg,eager_greedy([cg()])
+True,4,0.000101,7,9,20,,0.1894209384918213,0,False,,miconic,p0_02,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2932,0.182938814163208,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",miconic,p0_03,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])"
+True,4,0.000102,5,11,18,,0.1828911304473877,0,False,,miconic,p0_03,h_ff,eager_greedy([ff()])
+False,,,,,,,0.16595840454101562,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",miconic,p0_03,h_max,eager_greedy([max()])
+True,4,9.9e-05,5,11,18,,0.21633625030517578,0,False,,miconic,p0_03,h_add,eager_greedy([add()])
+True,4,0.000108,5,11,18,,0.2678356170654297,0,False,,miconic,p0_03,h_cea,eager_greedy([cea()])
+True,4,9.9e-05,5,11,18,,0.18549418449401855,0,False,,miconic,p0_03,h_cg,eager_greedy([cg()])
+True,4,8.1e-05,11,11,42,,0.22046542167663574,0,False,,miconic,p0_03,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2936,0.19919180870056152,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",miconic,p0_04,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])"
+True,8,0.000135,10,21,40,,0.20250153541564941,0,False,,miconic,p0_04,h_ff,eager_greedy([ff()])
+False,,,,,,,0.19697284698486328,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",miconic,p0_04,h_max,eager_greedy([max()])
+True,8,0.000132,10,21,40,,0.23996424674987793,0,False,,miconic,p0_04,h_add,eager_greedy([add()])
+True,8,0.000146,9,21,36,,0.19618940353393555,0,False,,miconic,p0_04,h_cea,eager_greedy([cea()])
+True,8,0.000137,9,21,36,,0.23894405364990234,0,False,,miconic,p0_04,h_cg,eager_greedy([cg()])
+True,8,8e-05,19,26,77,,0.236098051071167,0,False,,miconic,p0_04,h_goalcount,eager_greedy([goalcount()])
+False,,,,,,2924,0.17867445945739746,1,False,"terminate called after throwing an instance of 'nlohmann::json_abi_v3_11_3::detail::parse_error'
+  what():  [json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+Traceback (most recent call last):
+  File ""C:\Users\91900\Downloads\wl-goose-implementation-main\wl-goose-implementation-main\ext\planners\scorpion\driver\run_components.py"", line 179, in run_search
+    call.check_call(",miconic,p0_05,wlgoose,"eager_greedy([wlgoose(model_file=""pretrained_models/ipc23lt-miconic.model.params"")])"
+True,7,0.000141,9,25,44,,0.19761872291564941,0,False,,miconic,p0_05,h_ff,eager_greedy([ff()])
+False,,,,,,,0.20285677909851074,33,False,"Traceback:
+  Start semantic analysis
+  -> Checking Plugin: eager_greedy
+  -> Checking the 1. positional argument (evals)
+  -> Checking list",miconic,p0_05,h_max,eager_greedy([max()])
+True,7,0.000149,9,25,44,,0.1658766269683838,0,False,,miconic,p0_05,h_add,eager_greedy([add()])
+True,7,0.000142,8,25,39,,0.18887090682983398,0,False,,miconic,p0_05,h_cea,eager_greedy([cea()])
+True,7,0.000165,8,25,39,,0.25412416458129883,0,False,,miconic,p0_05,h_cg,eager_greedy([cg()])
+True,7,8.5e-05,19,31,95,,0.17965221405029297,0,False,,miconic,p0_05,h_goalcount,eager_greedy([goalcount()])

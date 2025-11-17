@@ -16,7 +16,28 @@ CMAKE_GENERATOR = None
 if os.name == "posix":
     CMAKE_GENERATOR = "Unix Makefiles"
 elif os.name == "nt":
-    CMAKE_GENERATOR = "NMake Makefiles"
+    # Try to detect MinGW first (for Git Bash/MSYS2 environments)
+    import shutil
+    if shutil.which("gcc") and shutil.which("g++"):
+        # Prefer mingw32-make over make (mingw32-make works better with Windows paths)
+        if shutil.which("mingw32-make") or shutil.which("make"):
+            CMAKE_GENERATOR = "MinGW Makefiles"
+        else:
+            # MinGW compilers available but no make
+            print("\n" + "="*60)
+            print("ERROR: MinGW compilers found but 'make' or 'mingw32-make' is not available!")
+            print("="*60)
+            print("To install make, open MSYS2 MINGW64 terminal and run:")
+            print("  pacman -S make")
+            print("\nOr install mingw32-make (preferred for Windows):")
+            print("  pacman -S mingw-w64-x86_64-make")
+            print("\nAlternatively, use Visual Studio Developer Command Prompt.")
+            print("See BUILD_WINDOWS.md for detailed instructions.")
+            print("="*60)
+            sys.exit(1)
+    else:
+        # Fall back to NMake (requires Visual Studio)
+        CMAKE_GENERATOR = "NMake Makefiles"
 try:
     # Number of usable CPUs (Unix only)
     NUM_CPUS = len(os.sched_getaffinity(0))
@@ -101,6 +122,38 @@ def build(config_name, configure_parameters, build_parameters):
     generator_cmd = [CMAKE, "-S", get_src_path(), "-B", build_path]
     if CMAKE_GENERATOR:
         generator_cmd += ["-G", CMAKE_GENERATOR]
+        # If using MinGW Makefiles, explicitly set compilers and make
+        if CMAKE_GENERATOR == "MinGW Makefiles":
+            import shutil
+            gcc_path = shutil.which("gcc")
+            gxx_path = shutil.which("g++")
+            # Prefer mingw32-make over make (works better with Windows paths)
+            make_path = shutil.which("mingw32-make") or shutil.which("make")
+            if gcc_path:
+                generator_cmd += ["-DCMAKE_C_COMPILER=gcc"]
+            if gxx_path:
+                generator_cmd += ["-DCMAKE_CXX_COMPILER=g++"]
+            if make_path:
+                generator_cmd += [f"-DCMAKE_MAKE_PROGRAM={make_path}"]
+            # Add pybind11 and wlplan to CMAKE_PREFIX_PATH if available
+            prefix_paths = []
+            try:
+                import pybind11
+                import os
+                pybind11_dir = os.path.join(os.path.dirname(pybind11.__file__), 'share', 'cmake', 'pybind11')
+                if os.path.exists(pybind11_dir):
+                    prefix_paths.append(pybind11_dir)
+            except ImportError:
+                pass
+            # Add wlplan installation directory (CMAKE_PREFIX_PATH should point to the directory containing lib/cmake/wlplan)
+            from pathlib import Path
+            wlplan_install_dir = Path(get_src_path()) / "search" / "ext" / "wlplan"
+            wlplan_cmake_dir = wlplan_install_dir / "lib" / "cmake" / "wlplan"
+            if wlplan_cmake_dir.exists():
+                # CMAKE_PREFIX_PATH should be the parent of lib/cmake/wlplan
+                prefix_paths.append(str(wlplan_install_dir))
+            if prefix_paths:
+                generator_cmd += [f"-DCMAKE_PREFIX_PATH={';'.join(prefix_paths)}"]
     generator_cmd += configure_parameters
     try_run(generator_cmd)
 
