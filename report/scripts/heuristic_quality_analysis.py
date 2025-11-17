@@ -22,7 +22,7 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
     goose_root = Path(__file__).parent.parent.parent
     
     cmd = [
-        "python3", 
+        sys.executable, 
         str(goose_root / "ext/planners/scorpion/fast-downward.py"),
         "--plan-file", "sas_plan",
         "--search-time-limit", str(timeout),
@@ -33,7 +33,15 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
     ]
     
     env = os.environ.copy()
-    env["PYTHONPATH"] = f"{goose_root}/ext/wlplan:{env.get('PYTHONPATH', '')}"
+    # Add paths needed for fast-downward to find modules
+    python_paths = [
+        str(goose_root / "ext" / "wlplan"),
+        str(goose_root / "ext" / "planners" / "scorpion" / "src")
+    ]
+    existing_path = env.get('PYTHONPATH', '')
+    if existing_path:
+        python_paths.append(existing_path)
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
     
     print(f"    {heuristic_name:12}: ", end="", flush=True)
     start_time = time.time()
@@ -162,17 +170,17 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
         
         # Display result
         if metrics["solved"]:
-            print(f"✅ {metrics['plan_length']:3d} steps, {metrics['search_time']:7.4f}s, "
+            print(f"[OK] {metrics['plan_length']:3d} steps, {metrics['search_time']:7.4f}s, "
                   f"{metrics['expanded_states']:6d} expanded, h0={metrics.get('initial_heuristic', 'N/A')}")
         else:
             timeout_msg = " [TIMEOUT]" if wall_time >= timeout * 0.95 else ""
-            print(f"❌ FAILED ({wall_time:6.2f}s{timeout_msg})")
+            print(f"[FAIL] FAILED ({wall_time:6.2f}s{timeout_msg})")
         
         return metrics
         
     except subprocess.TimeoutExpired:
         wall_time = time.time() - start_time
-        print(f"❌ TIMEOUT ({wall_time:6.2f}s)")
+        print(f"[FAIL] TIMEOUT ({wall_time:6.2f}s)")
         return {
             "solved": False,
             "wall_time": wall_time,
@@ -271,7 +279,7 @@ def main():
         ("h_cg", lambda model: 'eager_greedy([cg()])'),
     ]
     
-    print("🔬 HEURISTIC QUALITY ANALYSIS")
+    print(" HEURISTIC QUALITY ANALYSIS")
     print("=" * 80)
     print("Analyzing: expansion efficiency, heuristic accuracy, search guidance")
     print("Contextualizing plan length improvements in greedy search")
@@ -281,13 +289,13 @@ def main():
     timeout = 120
     
     for i, (domain, problem, model) in enumerate(test_cases, 1):
-        print(f"\n[{i}/{len(test_cases)}] 🎯 {domain}/{problem}:")
+        print(f"\n[{i}/{len(test_cases)}]  {domain}/{problem}:")
         
         domain_path = goose_root / f"benchmarks/ipc23lt/{domain}/domain.pddl"
         problem_path = goose_root / f"benchmarks/ipc23lt/{domain}/testing/{problem}"
         
         if not domain_path.exists() or not problem_path.exists():
-            print(f"  ❌ Skipping: files not found")
+            print(f"  [FAIL] Skipping: files not found")
             continue
         
         problem_results = []
@@ -309,17 +317,17 @@ def main():
     with open(results_file, 'w') as f:
         json.dump(all_results, f, indent=2)
     
-    print(f"\n💾 Results saved to {results_file}")
+    print(f"\n[SAVED] Results saved to {results_file}")
     
     # Comprehensive Analysis
     print(f"\n" + "="*80)
-    print("📊 HEURISTIC QUALITY ANALYSIS")
+    print(" HEURISTIC QUALITY ANALYSIS")
     print("="*80)
     
     analysis = analyze_heuristic_quality(all_results)
     
     # 1. Expansion Efficiency (expanded nodes vs solution depth)
-    print(f"\n1️⃣  EXPANSION EFFICIENCY (Expanded Nodes / Solution Depth):")
+    print(f"\n1.  EXPANSION EFFICIENCY (Expanded Nodes / Solution Depth):")
     print(f"   Lower ratio = more efficient search (fewer expansions per depth unit)")
     print()
     
@@ -330,7 +338,7 @@ def main():
         print(f"      Range:     {eff['min_ratio']:.2f} - {eff['max_ratio']:.2f}")
     
     # 2. Heuristic Accuracy (initial error vs solution depth)
-    print(f"\n2️⃣  HEURISTIC ACCURACY (Initial Error vs Solution Depth):")
+    print(f"\n2.  HEURISTIC ACCURACY (Initial Error vs Solution Depth):")
     print(f"   Measures how well initial heuristic estimates solution depth")
     print(f"   Lower error = better heuristic guidance")
     print()
@@ -344,8 +352,8 @@ def main():
         print(f"      Error range:        {acc['min_error']:.1f} - {acc['max_error']:.1f} steps")
     
     # 3. Plan Length Contextualization
-    print(f"\n3️⃣  PLAN LENGTH CONTEXTUALIZATION:")
-    print(f"   ⚠️  IMPORTANT: In greedy best-first search without reopening,")
+    print(f"\n3.  PLAN LENGTH CONTEXTUALIZATION:")
+    print(f"   [WARN]  IMPORTANT: In greedy best-first search without reopening,")
     print(f"      plan length reflects heuristic 'greediness', not optimality.")
     print(f"      Shorter plans indicate better local guidance, not necessarily")
     print(f"      closer-to-optimal solutions.")
@@ -390,7 +398,7 @@ def main():
             print(f"   - Lower ratio = WLGoose expanded fewer nodes")
     
     # 4. Search Guidance Quality
-    print(f"\n4️⃣  SEARCH GUIDANCE QUALITY:")
+    print(f"\n4.  SEARCH GUIDANCE QUALITY:")
     print(f"   Monotonic decrease indicates consistent heuristic guidance")
     print()
     
@@ -402,7 +410,7 @@ def main():
             print(f"      Avg heuristic decrease: {guide['avg_decrease']:.1f}")
     
     # 5. Key Insights
-    print(f"\n5️⃣  KEY INSIGHTS:")
+    print(f"\n5.  KEY INSIGHTS:")
     print()
     
     # Compare expansion efficiency
@@ -411,7 +419,7 @@ def main():
         ff_eff = analysis["expansion_efficiency"]["h_ff"]["avg_ratio"]
         if wl_eff < ff_eff:
             improvement = (ff_eff - wl_eff) / ff_eff * 100
-            print(f"   ✅ WLGoose is {improvement:.1f}% more expansion-efficient")
+            print(f"   [OK] WLGoose is {improvement:.1f}% more expansion-efficient")
             print(f"      (expands fewer nodes per unit of solution depth)")
     
     # Compare heuristic accuracy
@@ -420,11 +428,11 @@ def main():
         ff_err = analysis["heuristic_accuracy"]["h_ff"]["avg_relative_error"]
         if wl_err and ff_err and wl_err < ff_err:
             improvement = (ff_err - wl_err) / ff_err * 100
-            print(f"   ✅ WLGoose has {improvement:.1f}% better initial heuristic accuracy")
+            print(f"   [OK] WLGoose has {improvement:.1f}% better initial heuristic accuracy")
             print(f"      (initial estimate closer to solution depth)")
     
     print()
-    print(f"   📌 Plan Length Interpretation:")
+    print(f"    Plan Length Interpretation:")
     print(f"      - WLGoose's shorter plans reflect better local guidance")
     print(f"      - This enables faster search (fewer expansions)")
     print(f"      - But plan length ≠ optimality in greedy search")

@@ -115,9 +115,21 @@ def check_cpp_compiler():
         if shutil.which('cl'):
             print_success("MSVC compiler detected")
             return True, 'msvc'
-        elif shutil.which('g++'):
-            print_success("MinGW g++ compiler detected")
-            return True, 'g++'
+        elif shutil.which('g++') and shutil.which('gcc'):
+            # Check for make or mingw32-make (required for MinGW builds)
+            make_available = shutil.which('mingw32-make') or shutil.which('make')
+            if make_available:
+                print_success("MinGW g++ compiler detected")
+                print_success(f"Make utility found: {make_available}")
+                return True, 'g++'
+            else:
+                print_error("MinGW compilers found but 'make' or 'mingw32-make' is not available!")
+                print("  To install make, open MSYS2 MINGW64 terminal and run:")
+                print("    pacman -S make")
+                print("  Or install mingw32-make (preferred):")
+                print("    pacman -S mingw-w64-x86_64-make")
+                print("  See ext/planners/scorpion/BUILD_WINDOWS.md for detailed instructions.")
+                return False, None
         else:
             print_error("C++ compiler not found!")
             print("  Install Visual Studio Build Tools or MinGW-w64")
@@ -190,6 +202,12 @@ def install_requirements(venv_pip, requirements_file):
     """Install Python requirements."""
     print_step(f"Installing Python dependencies from {requirements_file}")
     try:
+        # First, ensure pybind11 is installed (required for building wlplan)
+        print_step("Ensuring pybind11 is installed (required for C++ builds)")
+        subprocess.run([
+            str(venv_pip), 'install', 'pybind11==2.12.0', 'pybind11-global==2.12.0'
+        ], capture_output=True, text=True, check=False)
+        
         # Try to install requirements
         result = subprocess.run([
             str(venv_pip), 'install', '-r', str(requirements_file)
@@ -265,13 +283,16 @@ def build_wlplan_for_planners(venv_python, root_dir, planner_name):
             shutil.rmtree(install_dir)
         
         # Build and install wlplan for planner
+        # The cmake_build.py script now handles Windows/MinGW detection automatically
         subprocess.check_call([
             str(venv_python), 'cmake_build.py', str(install_dir)
         ], cwd=str(wlplan_dir))
         
+        print_success(f"wlplan built for {planner_name}")
         return True
     except subprocess.CalledProcessError as e:
         print_error(f"Failed to build wlplan for {planner_name}: {e}")
+        print_error("Make sure pybind11 is installed and CMake can find it")
         return False
 
 def build_scorpion(venv_python, root_dir):
@@ -484,6 +505,10 @@ def main():
         print(f"  {venv_python} report/scripts/heuristic_quality_analysis.py")
         print(f"  {venv_python} report/scripts/cross_domain_test.py")
         print("\nAll scripts in report/scripts/ should now work!")
+        print("\nNote: All report scripts have been updated for Windows compatibility:")
+        print("  - Use sys.executable instead of 'python3'")
+        print("  - Proper PYTHONPATH setup for Windows")
+        print("  - No emoji characters (Windows console compatible)")
     else:
         print("  (Report scripts directory not found)")
     

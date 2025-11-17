@@ -16,7 +16,7 @@ def run_single_test(domain_path, problem_path, search_config, timeout=60):
     goose_root = Path(__file__).parent.parent.parent
     
     cmd = [
-        "python3", 
+        sys.executable, 
         str(goose_root / "ext/planners/scorpion/fast-downward.py"),
         "--plan-file", "sas_plan",
         "--search-time-limit", str(timeout),
@@ -27,7 +27,15 @@ def run_single_test(domain_path, problem_path, search_config, timeout=60):
     ]
     
     env = os.environ.copy()
-    env["PYTHONPATH"] = f"{goose_root}/ext/wlplan:{env.get('PYTHONPATH', '')}"
+    # Add paths needed for fast-downward to find modules
+    python_paths = [
+        str(goose_root / "ext" / "wlplan"),
+        str(goose_root / "ext" / "planners" / "scorpion" / "src")
+    ]
+    existing_path = env.get('PYTHONPATH', '')
+    if existing_path:
+        python_paths.append(existing_path)
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
     
     start_time = time.time()
     try:
@@ -125,12 +133,12 @@ def main():
         ff_time = ff_result.get('search_time')
         ff_time_str = f"{ff_time:.4f}s" if ff_time is not None else "N/A"
         
-        print(f"  WLGoose: {'✓' if wlgoose_result['solved'] else '✗'} "
+        print(f"  WLGoose: {'OK' if wlgoose_result['solved'] else 'FAIL'} "
               f"({wlgoose_result.get('plan_length', 'N/A')} steps, "
               f"{wl_time_str}, "
               f"{wlgoose_result.get('expanded_states', 'N/A')} expanded)")
         
-        print(f"  h_ff:    {'✓' if ff_result['solved'] else '✗'} "
+        print(f"  h_ff:    {'OK' if ff_result['solved'] else 'FAIL'} "
               f"({ff_result.get('plan_length', 'N/A')} steps, "
               f"{ff_time_str}, "
               f"{ff_result.get('expanded_states', 'N/A')} expanded)")

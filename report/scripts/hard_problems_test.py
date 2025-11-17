@@ -162,17 +162,17 @@ def main():
         wlgoose_result = run_single_test(domain_path, problem_path, wlgoose_config, timeout)
         
         # Test h_ff (baseline)
-        print(f"  🏃 Running h_ff...")
+        print(f"  [h_ff] Running h_ff...")
         ff_config = 'eager_greedy([ff()])'
         ff_result = run_single_test(domain_path, problem_path, ff_config, timeout)
         
         # Test h_add (another baseline)
-        print(f"  ➕ Running h_add...")
+        print(f"  [h_add] Running h_add...")
         add_config = 'eager_greedy([add()])'
         add_result = run_single_test(domain_path, problem_path, add_config, timeout)
         
         # Compare results
-        print(f"\n  📊 Results for {domain}/{problem}:")
+        print(f"\n  Results for {domain}/{problem}:")
         
         def format_result(name, result):
             if result['solved']:
@@ -195,7 +195,7 @@ def main():
             if (wlgoose_result.get('search_time', float('inf')) < 
                 ff_result.get('search_time', float('inf'))):
                 speedup = ff_result['search_time'] / wlgoose_result['search_time']
-                print(f"  🚀 WLGoose SPEEDUP: {speedup:.2f}x faster than h_ff!")
+                print(f"  [SPEEDUP] WLGoose SPEEDUP: {speedup:.2f}x faster than h_ff!")
             
             if (wlgoose_result.get('expanded_states', float('inf')) < 
                 ff_result.get('expanded_states', float('inf'))):
@@ -203,10 +203,10 @@ def main():
                 print(f"  [EFFICIENT] WLGoose EFFICIENCY: {efficiency:.2f}x fewer expansions than h_ff!")
         
         elif wlgoose_result['solved'] and not ff_result['solved']:
-            print(f"  🏆 WLGoose SOLVED while h_ff FAILED!")
+            print(f"  [WIN] WLGoose SOLVED while h_ff FAILED!")
         
         elif not wlgoose_result['solved'] and ff_result['solved']:
-            print(f"  ⚠️  h_ff solved while WLGoose failed")
+            print(f"  [WARN] h_ff solved while WLGoose failed")
         
         # Store results
         results.append({
@@ -222,11 +222,11 @@ def main():
     with open(results_file, 'w') as f:
         json.dump(results, f, indent=2)
     
-    print(f"\n💾 Detailed results saved to {results_file}")
+    print(f"\n[SAVED] Detailed results saved to {results_file}")
     
     # Summary
     print(f"\n" + "="*60)
-    print("🏁 MEDIUM PROBLEMS SUMMARY")
+    print("MEDIUM PROBLEMS SUMMARY")
     print("="*60)
     
     wlgoose_solved = sum(1 for r in results if r['wlgoose']['solved'])

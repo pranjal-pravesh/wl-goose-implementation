@@ -18,7 +18,7 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
     goose_root = Path(__file__).parent.parent.parent
     
     cmd = [
-        "python3", 
+        sys.executable, 
         str(goose_root / "ext/planners/scorpion/fast-downward.py"),
         "--plan-file", "sas_plan",
         "--search-time-limit", str(timeout),
@@ -29,7 +29,15 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
     ]
     
     env = os.environ.copy()
-    env["PYTHONPATH"] = f"{goose_root}/ext/wlplan:{env.get('PYTHONPATH', '')}"
+    # Add paths needed for fast-downward to find modules
+    python_paths = [
+        str(goose_root / "ext" / "wlplan"),
+        str(goose_root / "ext" / "planners" / "scorpion" / "src")
+    ]
+    existing_path = env.get('PYTHONPATH', '')
+    if existing_path:
+        python_paths.append(existing_path)
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
     
     print(f"    {heuristic_name:20}: ", end="", flush=True)
     start_time = time.time()
@@ -80,10 +88,10 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
                     pass
         
         if solved:
-            print(f"✅ {plan_length:3d} steps, {search_time:7.4f}s, {expanded:6d} expanded")
+            print(f"[OK] {plan_length:3d} steps, {search_time:7.4f}s, {expanded:6d} expanded")
         else:
             timeout_msg = " [TIMEOUT]" if wall_time >= timeout * 0.95 else ""
-            print(f"❌ FAILED ({wall_time:6.2f}s{timeout_msg})")
+            print(f"[FAIL] FAILED ({wall_time:6.2f}s{timeout_msg})")
         
         return {
             "solved": solved,
@@ -97,7 +105,7 @@ def run_single_test(domain_path, problem_path, search_config, heuristic_name, ti
         
     except subprocess.TimeoutExpired:
         wall_time = time.time() - start_time
-        print(f"❌ TIMEOUT ({wall_time:6.2f}s)")
+        print(f"[FAIL] TIMEOUT ({wall_time:6.2f}s)")
         return {
             "solved": False,
             "wall_time": wall_time,
@@ -138,7 +146,7 @@ def main():
         ("ferry", "p0_10.pddl", "miconic", "ipc23lt-miconic.model"),
     ]
     
-    print("🌐 CROSS-DOMAIN GENERALIZATION TEST")
+    print(" CROSS-DOMAIN GENERALIZATION TEST")
     print("=" * 80)
     print("Testing models trained on one domain on different domains")
     print("This evaluates the generalization capability of learned heuristics")
@@ -148,13 +156,13 @@ def main():
     timeout = 120
     
     for i, (test_domain, problem, trained_domain, model_file) in enumerate(cross_domain_tests, 1):
-        print(f"\n[{i:2d}/{len(cross_domain_tests)}] 🎯 Testing {trained_domain} model on {test_domain}/{problem}:")
+        print(f"\n[{i:2d}/{len(cross_domain_tests)}]  Testing {trained_domain} model on {test_domain}/{problem}:")
         
         domain_path = goose_root / f"benchmarks/ipc23lt/{test_domain}/domain.pddl"
         problem_path = goose_root / f"benchmarks/ipc23lt/{test_domain}/testing/{problem}"
         
         if not domain_path.exists() or not problem_path.exists():
-            print(f"  ❌ Skipping: files not found")
+            print(f"  [FAIL] Skipping: files not found")
             continue
         
         # Test with cross-domain model
@@ -197,11 +205,11 @@ def main():
             if cross_time > 0 and correct_time > 0:
                 ratio = cross_time / correct_time
                 if ratio > 1.5:
-                    print(f"      ⚠️  Cross-domain {ratio:.1f}x slower than domain-specific")
+                    print(f"      [WARN]  Cross-domain {ratio:.1f}x slower than domain-specific")
                 elif ratio < 0.7:
-                    print(f"      🎉 Cross-domain {1/ratio:.1f}x faster than domain-specific!")
+                    print(f"       Cross-domain {1/ratio:.1f}x faster than domain-specific!")
                 else:
-                    print(f"      ✓ Similar performance ({ratio:.2f}x)")
+                    print(f"      OK Similar performance ({ratio:.2f}x)")
         
         all_results.extend([cross_result, correct_result, ff_result])
     
@@ -210,11 +218,11 @@ def main():
     with open(results_file, 'w') as f:
         json.dump(all_results, f, indent=2)
     
-    print(f"\n💾 Results saved to {results_file}")
+    print(f"\n[SAVED] Results saved to {results_file}")
     
     # Analysis
     print(f"\n" + "="*80)
-    print("📊 CROSS-DOMAIN GENERALIZATION ANALYSIS")
+    print(" CROSS-DOMAIN GENERALIZATION ANALYSIS")
     print("="*80)
     
     # Group results
@@ -223,7 +231,7 @@ def main():
     ff_results = [r for r in all_results if r.get('heuristic') == 'h_ff']
     
     # Success rates
-    print(f"\n1️⃣  SUCCESS RATES:")
+    print(f"\n1.  SUCCESS RATES:")
     cross_solved = sum(1 for r in cross_domain_results if r.get('solved', False))
     domain_solved = sum(1 for r in domain_specific_results if r.get('solved', False))
     ff_solved = sum(1 for r in ff_results if r.get('solved', False))
@@ -233,7 +241,7 @@ def main():
     print(f"   h_ff (baseline): {ff_solved}/{len(ff_results)} ({100*ff_solved/len(ff_results):.1f}%)")
     
     # Performance comparison
-    print(f"\n2️⃣  PERFORMANCE COMPARISON:")
+    print(f"\n2.  PERFORMANCE COMPARISON:")
     
     # Compare cross-domain vs domain-specific
     common_problems = {}
@@ -274,11 +282,11 @@ def main():
             print(f"   Cross-domain vs Domain-specific:")
             print(f"      Speed: {avg_ratio:.2f}x (1.0 = same, >1.0 = slower)")
             if avg_ratio < 1.5:
-                print(f"      ✅ Good generalization! Cross-domain performs similarly")
+                print(f"      [OK] Good generalization! Cross-domain performs similarly")
             elif avg_ratio < 3.0:
-                print(f"      ⚠️  Moderate degradation in cross-domain setting")
+                print(f"      [WARN]  Moderate degradation in cross-domain setting")
             else:
-                print(f"      ❌ Significant degradation - domain-specific training needed")
+                print(f"      [FAIL] Significant degradation - domain-specific training needed")
         
         if plan_ratios:
             avg_plan_ratio = sum(plan_ratios) / len(plan_ratios)
@@ -313,10 +321,10 @@ def main():
             print(f"\n   Cross-domain WLGoose vs h_ff:")
             print(f"      Speed: {avg_speedup:.2f}x speedup")
             if avg_speedup > 1.5:
-                print(f"      ✅ Cross-domain model still outperforms classical heuristic!")
+                print(f"      [OK] Cross-domain model still outperforms classical heuristic!")
     
     # Domain-specific analysis
-    print(f"\n3️⃣  DOMAIN-SPECIFIC FINDINGS:")
+    print(f"\n3.  DOMAIN-SPECIFIC FINDINGS:")
     
     domain_transfers = {}
     for r in cross_domain_results:
@@ -332,31 +340,31 @@ def main():
         print(f"   {transfer:20}: {solved}/{len(results)} solved, {avg_time:.4f}s avg")
     
     # Key insights
-    print(f"\n4️⃣  KEY INSIGHTS:")
+    print(f"\n4.  KEY INSIGHTS:")
     
     if cross_solved >= domain_solved * 0.8:
-        print(f"   ✅ Strong generalization: Cross-domain models solve {100*cross_solved/len(cross_domain_results):.1f}% of problems")
+        print(f"   [OK] Strong generalization: Cross-domain models solve {100*cross_solved/len(cross_domain_results):.1f}% of problems")
     elif cross_solved >= domain_solved * 0.5:
-        print(f"   ⚠️  Moderate generalization: Some domain-specific knowledge needed")
+        print(f"   [WARN]  Moderate generalization: Some domain-specific knowledge needed")
     else:
-        print(f"   ❌ Weak generalization: Domain-specific training recommended")
+        print(f"   [FAIL] Weak generalization: Domain-specific training recommended")
         print(f"      Cross-domain models failed on all {len(cross_domain_results)} test cases")
         print(f"      This indicates learned heuristics capture domain-specific structure")
     
     if 'time_ratios' in locals() and time_ratios and sum(time_ratios) / len(time_ratios) < 2.0:
-        print(f"   ✅ Cross-domain performance is acceptable (within 2x of domain-specific)")
+        print(f"   [OK] Cross-domain performance is acceptable (within 2x of domain-specific)")
     
     if 'speedups' in locals() and speedups and sum(speedups) / len(speedups) > 1.5:
-        print(f"   ✅ Cross-domain models still outperform classical heuristics")
+        print(f"   [OK] Cross-domain models still outperform classical heuristics")
     
-    print(f"\n5️⃣  CONCLUSION:")
+    print(f"\n5.  CONCLUSION:")
     if cross_solved == 0:
-        print(f"   🔍 Models are highly domain-specific - they learn domain structure")
-        print(f"   📌 Use domain-specific models for best performance")
-        print(f"   💡 This is expected: WL features capture domain-specific patterns")
+        print(f"    Models are highly domain-specific - they learn domain structure")
+        print(f"    Use domain-specific models for best performance")
+        print(f"    This is expected: WL features capture domain-specific patterns")
     else:
-        print(f"   🌐 Some cross-domain generalization observed")
-        print(f"   📊 {cross_solved}/{len(cross_domain_results)} problems solved with cross-domain models")
+        print(f"    Some cross-domain generalization observed")
+        print(f"    {cross_solved}/{len(cross_domain_results)} problems solved with cross-domain models")
 
 if __name__ == "__main__":
     main()
